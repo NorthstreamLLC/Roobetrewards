@@ -1774,7 +1774,7 @@ PAGES["roobet-rewards.html"] = dict(
   <span class="eyebrow">Source &amp; verification</span>
   <h2 style="margin-top:10px">Checked Against Roobet's Current Rewards Rules</h2>
   <p style="color:var(--muted);margin-top:10px">The timings, Vault rules and Rakeboost triggers on this page were reviewed on 12 November 2026 against Roobet's official <a href="{ROOBET_REWARDS_SOURCE}" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700">Rewards Explained</a> documentation. Roobet states that active Rakeboosts do not stack or queue: if more than one is running, only the highest percentage applies. Reward amounts can vary by account activity, game category and performance.</p>
-  <p style="color:var(--muted);margin-top:10px">Our $50,000 leaderboard, wager milestones, merch and community rewards are separate RoobetHub programs. Their current rules and live status are published on their own pages and in our <a href="/transparency" style="color:var(--gold);font-weight:700">transparency report</a>.</p>
+  <p style="color:var(--muted);margin-top:10px">Our $50,000 leaderboard, wager milestones, merch and community rewards are separate RoobetHub programs. Their current rules and live status are published on their own pages and in our <a href="/transparency" style="color:var(--gold);font-weight:700">transparency report</a>. Our <a href="/roobet-rewards-vs-rakeback-vip" style="color:var(--gold);font-weight:700">rewards vs rakeback vs VIP comparison</a> maps which team operates and claims each layer.</p>
 </div>
 </div></section>
 
@@ -2488,6 +2488,7 @@ PAGES["roobet-rewards-guide.html"] = dict(
   <h2 class="rv">Rakeback &amp; Cashback — Every 30 Minutes</h2>
   <p class="rv" style="color:var(--muted);margin:12px 0 12px">Roobet's cashback system is <b style="color:var(--text)">Instant Rakeback</b>: a slice of every wager comes back to you, claimable every 30 minutes, and it never expires. Part hits your balance instantly; part fills your Vault (3 claims a day, every 8 hours). Rakeboosts push it further — +10% on signup and rank-ups, +15% on vault calendar claims, and the big one: <b style="color:var(--gold)">+20% for 72 hours</b> when you redeem code <a href="{DAILY}" rel="nofollow sponsored" target="_blank" style="color:var(--gold);font-weight:700">DAILY</a> or <a href="{ELITE}" rel="nofollow sponsored" target="_blank" style="color:var(--gold);font-weight:700">ELITE</a>. Full mechanics on our <a href="/roobet-rewards" style="color:var(--gold);font-weight:700">Roobet rewards system page</a>.</p>
   <p class="rv" style="color:var(--muted);margin:0 0 30px"><b style="color:var(--text)">Important:</b> active Rakeboosts do not stack or queue. Roobet says only the highest active percentage applies. Source: <a href="{ROOBET_REWARDS_SOURCE}" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700">Roobet Rewards Explained</a>, reviewed 12 November 2026.</p>
+  <p class="rv" style="color:var(--muted);margin:0 0 30px">To compare Roobet-operated rewards with creator-code programs without mixing up the claim paths, use our <a href="/roobet-rewards-vs-rakeback-vip" style="color:var(--gold);font-weight:700">Roobet rewards vs rakeback vs VIP guide</a>.</p>
 
   <h2 class="rv">The Roobet Deposit Bonus</h2>
   <p class="rv" style="color:var(--muted);margin:12px 0 20px">Under code DAILY the <a href="/free-spins" style="color:var(--gold);font-weight:700">Roobet deposit bonus</a> comes in two parts: a match on your deposit, then free spins that unlock as your all-time wager climbs:</p>
@@ -3579,8 +3580,8 @@ lastmods = {
     f"{SITE}/how-to-enable-roobet-2fa": "2026-10-07",
     f"{SITE}/roobet-restricted-countries": "2026-11-25",
     f"{SITE}/leaderboard": "2026-11-12",
-    f"{SITE}/roobet-rewards": "2026-11-12",
-    f"{SITE}/roobet-rewards-guide": "2026-11-12",
+    f"{SITE}/roobet-rewards": "2026-11-29",
+    f"{SITE}/roobet-rewards-guide": "2026-11-29",
     f"{SITE}/roobet-promo-codes-vs-referral-codes": "2026-11-16",
     f"{SITE}/roobet-rewards-vs-rakeback-vip": "2026-11-24",
     f"{SITE}/roobet-rakeback-cashback-bonus-schedule": "2026-11-16",
