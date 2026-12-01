@@ -111,7 +111,9 @@ def nav(active=""):
     promo_pill = ""
     if ACTIVE_PROMOS:
         _short = ACTIVE_PROMOS[0]["title"].replace("Roobet ", "")
-        promo_pill = (f'<a class="promo-pill" href="/exclusive-promotions" '
+        _lk = ACTIVE_PROMOS[0].get("link")
+        _tgt = f'href="{_lk}" target="_blank" rel="noopener"' if _lk else 'href="/exclusive-promotions"'
+        promo_pill = (f'<a class="promo-pill" {_tgt} '
                       f'title="{ACTIVE_PROMOS[0]["title"]} is live">'
                       f'<span class="live-dot"></span>{_short}</a>')
 
@@ -156,7 +158,7 @@ def nav(active=""):
             <a href="/blog">Guides &amp; Blog</a>
             <a href="{TELEGRAM}" target="_blank" rel="noopener">Connect with our exclusive VIP team</a>
             <a href="/transparency">Transparency</a>
-            <a class="mf-cta{' is-live' if ACTIVE_PROMOS else ''}" href="/exclusive-promotions">{
+            <a class="mf-cta{' is-live' if ACTIVE_PROMOS else ''}" {(f'href="{ACTIVE_PROMOS[0]["link"]}" target="_blank" rel="noopener"' if ACTIVE_PROMOS and ACTIVE_PROMOS[0].get("link") else 'href="/exclusive-promotions"')}>{
               f'<span class="live-dot"></span>{ACTIVE_PROMOS[0]["title"]} is live' if ACTIVE_PROMOS
               else 'Exclusive Promotions'} {ARR}</a>
           </div>
@@ -282,7 +284,7 @@ def promo_modal_html():
     {promo_ladder(p)}
     <div class="hero-cta" style="justify-content:center;margin-top:20px">
       <a class="btn btn-gold btn-lg pulse" href="{DAILY}" rel="nofollow sponsored" target="_blank">Join with code DAILY {ARR}</a>
-      <a class="btn btn-ghost btn-lg" href="/exclusive-promotions">Full details</a>
+      {(f'<a class="btn btn-ghost btn-lg" href="{p["link"]}" target="_blank" rel="noopener">{p.get("link_label", "Full details")}</a>' if p.get("link") else '<a class="btn btn-ghost btn-lg" href="/exclusive-promotions">Full details</a>')}
     </div>
   </div>
 </div>"""
@@ -534,7 +536,8 @@ RAFFLE_NOTE = (f'{RAFFLE["prize"]} {RAFFLE["unit"]} &middot; {RAFFLE["short"]}'.
 def banner(title, href, cta="Learn more", eyebrow="", text="", c="gold", ic="",
            note="", deadline="", deadline_label="Ends in", ghost="", ghost_href="",
            external=False, mark="", art=None, stat=None, ladder=""):
-    rel = ' rel="nofollow sponsored" target="_blank"' if external else ""
+    rel = ((' rel="nofollow sponsored" target="_blank"' if any(d in href for d in ("roobet.com", "packdraw.com"))
+            else ' rel="noopener" target="_blank"') if external else "")
     if mark and mark in title:
         title = title.replace(mark, f'<span class="bn-mark">{mark}</span>', 1)
     timer = (f'<span class="bn-timer"><span class="bn-timer-l">{deadline_label}</span>'
@@ -585,6 +588,7 @@ def banner(title, href, cta="Learn more", eyebrow="", text="", c="gold", ic="",
 #   foot   : optional line under the ladder
 #   deadline : optional ISO end time for countdowns
 #   stat_rows: optional [(icon, text), ...] for the homepage stat box
+#   link/link_label: optional external page with the full promo (buttons go there)
 ACTIVE_PROMOS = [
     dict(
         title="The Daily Advent Calendar",
@@ -593,6 +597,8 @@ ACTIVE_PROMOS = [
         window="Dec 1 &ndash; 25, 2026",
         ic="gift", c="gold",
         deadline="2026-12-25T23:59:59Z",
+        link="https://dailygambarewards.com/advent-calendar",
+        link_label="Open the advent calendar",
         terms=[
             "25 days of Christmas giveaways for code <b>DAILY</b> players, drawn live on stream",
             "Two tiers every day: <b>$1,000</b> weighted wager for the left-side prizes, <b>$10,000</b> for the right-side prizes",
@@ -665,9 +671,13 @@ def promo_card(p, expired=False):
     terms = "".join(f"<li>{t}</li>" for t in p["terms"])
     badge = ('<span class="pr-badge is-done">&#10003; Paid out</span>' if expired else
              '<span class="pr-badge is-live"><span class="live-dot"></span>Live now</span>')
-    cta = ("" if expired else
-           f'<a class="btn btn-ghost pr-ask" href="{DISCORD}" target="_blank" rel="noopener">Questions? Ask in Discord</a>'
-           f'<a class="btn btn-gold pr-cta" href="{DAILY}" rel="nofollow sponsored" target="_blank">Join with code DAILY {ARR}</a>')
+    if expired:
+        cta = ""
+    else:
+        ghost = (f'<a class="btn btn-ghost pr-ask" href="{p["link"]}" target="_blank" rel="noopener">{p.get("link_label", "Full details")}</a>'
+                 if p.get("link") else
+                 f'<a class="btn btn-ghost pr-ask" href="{DISCORD}" target="_blank" rel="noopener">Questions? Ask in Discord</a>')
+        cta = ghost + f'<a class="btn btn-gold pr-cta" href="{DAILY}" rel="nofollow sponsored" target="_blank">Join with code DAILY {ARR}</a>'
     unit = f'<span class="pr-unit">{p["unit"]}</span>' if p.get("unit") else ""
     return f"""<article class="promo{' is-expired' if expired else ''} rv" data-c="{p.get('c', 'gold')}">
   <div class="pr-head">
@@ -765,7 +775,8 @@ if ACTIVE_PROMOS:
         mark=_p["title"].split()[-1],
         eyebrow="Live Now", ic=_p.get("ic", "spark"), c=_p.get("c", "gold"),
         text=_p["terms"][0].replace("<b>", "<b style='color:var(--text)'>"),
-        href="/exclusive-promotions", cta="See the promo",
+        href=_p.get("link", "/exclusive-promotions"), cta=_p.get("link_label", "See the promo"),
+        external=bool(_p.get("link")),
         art=PROMO_ART,
         stat=dict(label=_p.get("unit", "Current pool").title(), value=_p["prize"], badge="Live",
                   rows=_p.get("stat_rows") or [("&#128197;", _p["window"]), ("&#128200;", "Grows with community wager")]),
