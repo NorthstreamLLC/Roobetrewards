@@ -1344,3 +1344,20 @@ document.querySelectorAll('.flip').forEach(c => {
     });
   });
 })();
+
+// ===== feature promo: day calendar (past / today) =====
+(function () {
+  const cal = document.querySelector('.pf-cal');
+  if (!cal) return;
+  const start = new Date(cal.dataset.start + 'T00:00:00');
+  const days = parseInt(cal.dataset.days, 10) || 0;
+  const now = new Date();
+  const day = Math.floor((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - start) / 86400000) + 1;
+  cal.querySelectorAll('.pf-day').forEach(el => {
+    const d = +el.dataset.d;
+    if (d < day) el.classList.add('is-past');
+    if (d === day) el.classList.add('is-today');
+  });
+  const n = cal.querySelector('.pf-cal-n');
+  if (n) n.textContent = day < 1 ? 'Starts soon' : day > days ? 'Finished' : 'Day ' + day + ' of ' + days;
+})();

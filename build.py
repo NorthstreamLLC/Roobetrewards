@@ -110,7 +110,7 @@ def nav(active=""):
     # own the moment ACTIVE_PROMOS is emptied.
     promo_pill = ""
     if ACTIVE_PROMOS:
-        _short = ACTIVE_PROMOS[0]["title"].replace("Roobet ", "")
+        _short = ACTIVE_PROMOS[0]["title"].replace("Roobet ", "").replace("The Daily ", "")
         _lk = ACTIVE_PROMOS[0].get("link")
         _tgt = f'href="{_lk}" target="_blank" rel="noopener"' if _lk else 'href="/exclusive-promotions"'
         promo_pill = (f'<a class="promo-pill" {_tgt} '
@@ -589,6 +589,8 @@ def banner(title, href, cta="Learn more", eyebrow="", text="", c="gold", ic="",
 #   deadline : optional ISO end time for countdowns
 #   stat_rows: optional [(icon, text), ...] for the homepage stat box
 #   link/link_label: optional external page with the full promo (buttons go there)
+#   pitch/tiers/calendar/fine: optional — when present the promotions page shows the
+#     wide feature layout (tiers as boxes, a day calendar, fine print) instead of a card
 ACTIVE_PROMOS = [
     dict(
         title="The Daily Advent Calendar",
@@ -607,6 +609,14 @@ ACTIVE_PROMOS = [
             "Prizes paid in USD; gift prizes as the item or its USD equivalent",
             'See today\'s prizes on the <a href="https://dailygambarewards.com/advent-calendar" target="_blank" rel="noopener">full advent calendar</a>',
         ],
+        pitch="25 days of Christmas giveaways for code <b>DAILY</b> players &mdash; new prizes every day, drawn live on stream.",
+        tiers=[("Tier 1", "$1,000", "Left-side prizes every day"),
+               ("Tier 2", "$10,000", "Right-side prizes every day")],
+        calendar=dict(start="2026-12-01", days=25, marks={5: "gift", 10: "gift", 15: "gift", 20: "gift", 25: "super"}),
+        fine=["Tiers use your <b>weighted wager</b> under code DAILY.",
+              "Dec 1&ndash;5 counts wager from Nov 16; from Dec 6 it's your wager over the last 5 days.",
+              "Prizes paid in USD; gift prizes as the item or its USD equivalent.",
+              "Days without a stream are drawn on the next stream."],
         stat_rows=[("&#128197;", "Dec 1 &ndash; 25"), ("&#127873;", "New prizes every day"),
                    ("&#127876;", "Mystery super gift Dec 25")],
     ),
@@ -705,7 +715,49 @@ PROMO_STAT = (dict(label="Last promotion paid out", value=_last["prize"], badge=
 
 # The "Active Promotions" block: real cards when something is running, otherwise the
 # showcase banner carrying the same message.
-if ACTIVE_PROMOS:
+def promo_feature(p):
+    tiers = "".join(f'<div class="pf-tier"><span class="pf-tl">{n}</span><b>{amt}</b>'
+                    f'<span class="pf-tw">weighted wager</span><span class="pf-tn">{note}</span></div>'
+                    for n, amt, note in p.get("tiers", []))
+    cal = p.get("calendar")
+    cal_html = ""
+    if cal:
+        marks = cal.get("marks", {})
+        cells = "".join(
+            f'<span class="pf-day{" is-" + marks[d] if d in marks else ""}" data-d="{d}">{d}</span>'
+            for d in range(1, cal["days"] + 1))
+        cal_html = (f'<div class="pf-cal" data-start="{cal["start"]}" data-days="{cal["days"]}">'
+                    f'<div class="pf-cal-h"><span>December</span><span class="pf-cal-n" aria-live="off"></span></div>'
+                    f'<div class="pf-grid">{cells}</div>'
+                    f'<div class="pf-key"><span><i class="k-gift"></i>Major gift + hunt</span>'
+                    f'<span><i class="k-super"></i>Mystery super gift</span><span><i class="k-today"></i>Today</span></div></div>')
+    link = (f'<a class="btn btn-ghost btn-lg" href="{p["link"]}" target="_blank" rel="noopener">{p.get("link_label", "Full details")}</a>'
+            if p.get("link") else "")
+    fine = "".join(f"<li>{t}</li>" for t in p.get("fine", []))
+    return f"""<section class="pf-sec"><div class="wrap">
+  <article class="pf rv" data-c="{p.get('c', 'gold')}">
+    <div class="pf-main">
+      <span class="pf-live"><span class="live-dot"></span>Live now &middot; {p['window']}</span>
+      <p class="pf-prize">{p['prize']}</p>
+      <p class="pf-unit">{p.get('unit', '').lower()}</p>
+      <h3 class="pf-title">{p['title']}</h3>
+      <p class="pf-pitch">{p.get('pitch', p['terms'][0])}</p>
+      <div class="pf-cta">
+        <a class="btn btn-gold btn-lg" href="{DAILY}" rel="nofollow sponsored" target="_blank">Join with code DAILY {ARR}</a>
+        {link}
+      </div>
+    </div>
+    <div class="pf-side">
+      <div class="pf-tiers">{tiers}</div>
+      {cal_html}
+    </div>
+    {f'<ul class="pf-fine">{fine}</ul>' if fine else ''}
+  </article>
+</div></section>"""
+
+if ACTIVE_PROMOS and ACTIVE_PROMOS[0].get("tiers"):
+    active_block = "".join(promo_feature(p) for p in ACTIVE_PROMOS)
+elif ACTIVE_PROMOS:
     active_block = ('<section><div class="wrap"><div class="promo-grid" data-promo-slot="active">'
                     + "".join(promo_card(p) for p in ACTIVE_PROMOS)
                     + "</div></div></section>")
