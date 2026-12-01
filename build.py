@@ -583,7 +583,28 @@ def banner(title, href, cta="Learn more", eyebrow="", text="", c="gold", ic="",
 #   ladder : optional list of pool steps, e.g. ["$10K","$20K",…]
 #   at     : index of the step currently reached (0 = first)
 #   foot   : optional line under the ladder
-ACTIVE_PROMOS = []
+#   deadline : optional ISO end time for countdowns
+#   stat_rows: optional [(icon, text), ...] for the homepage stat box
+ACTIVE_PROMOS = [
+    dict(
+        title="The Daily Advent Calendar",
+        prize="$30,000",
+        unit="IN CHRISTMAS PRIZES",
+        window="Dec 1 &ndash; 25, 2026",
+        ic="gift", c="gold",
+        deadline="2026-12-25T23:59:59Z",
+        terms=[
+            "25 days of Christmas giveaways for code <b>DAILY</b> players, drawn live on stream",
+            "Two tiers every day: <b>$1,000</b> weighted wager for the left-side prizes, <b>$10,000</b> for the right-side prizes",
+            "Major gift + hunt days on Dec 5, 10, 15 and 20, and a <b>mystery super gift</b> on Christmas Day",
+            "Dec 1&ndash;5 counts wager from Nov 16; from Dec 6 it's your wager over the last 5 days",
+            "Prizes paid in USD; gift prizes as the item or its USD equivalent",
+            'See today\'s prizes on the <a href="https://dailygambarewards.com/advent-calendar" target="_blank" rel="noopener">full advent calendar</a>',
+        ],
+        stat_rows=[("&#128197;", "Dec 1 &ndash; 25"), ("&#127873;", "New prizes every day"),
+                   ("&#127876;", "Mystery super gift Dec 25")],
+    ),
+]
 
 PAST_PROMOS = [
     dict(
@@ -747,7 +768,7 @@ if ACTIVE_PROMOS:
         href="/exclusive-promotions", cta="See the promo",
         art=PROMO_ART,
         stat=dict(label=_p.get("unit", "Current pool").title(), value=_p["prize"], badge="Live",
-                  rows=[("&#128197;", _p["window"]), ("&#128200;", "Grows with community wager")]),
+                  rows=_p.get("stat_rows") or [("&#128197;", _p["window"]), ("&#128200;", "Grows with community wager")]),
         ladder=promo_ladder(_p))
 else:
     home_promo = banner(
@@ -832,10 +853,10 @@ reward_cards = "".join(f"""<a class="card rv d{i%3+1}" href="/{f[:-5]}"><div cla
 
 # Urgency strip in the hero — only while a promo is running.
 # PROMO_DEADLINE is an ISO date the countdown ticks toward.
-PROMO_DEADLINE = "2026-10-31T23:59:59Z"
+PROMO_DEADLINE = ACTIVE_PROMOS[0].get("deadline", "") if ACTIVE_PROMOS else ""
 hero_urgency = (f"""<a class="hero-urg rv d2" href="/exclusive-promotions">
         <span class="hu-dot"></span>
-        <span class="hu-t"><b>{ACTIVE_PROMOS[0]['title']}</b> &mdash; pool at {ACTIVE_PROMOS[0]['prize']} and climbing</span>
+        <span class="hu-t"><b>{ACTIVE_PROMOS[0]['title']}</b> &mdash; {ACTIVE_PROMOS[0]['prize']} {ACTIVE_PROMOS[0].get('unit','').lower()}</span>
         <span class="hu-cd">Ends in <b data-deadline-iso="{PROMO_DEADLINE}">&mdash;</b></span>
       </a>""" if ACTIVE_PROMOS else "")
 
@@ -847,11 +868,13 @@ HERO_BD = """<div class="hero-bd" aria-hidden="true">
 import re as _re
 HERO_BD_SHORT = _re.sub(r'\s*<img class="bd-chip"[^>]*>', '', HERO_BD).replace('class="hero-bd"', 'class="hero-bd short"')
 
+promo_tick = (f'<span>&#127873; <b>{ACTIVE_PROMOS[0]["prize"]} {ACTIVE_PROMOS[0]["title"].replace("The ", "")}</b> &mdash; live now</span>'
+              if ACTIVE_PROMOS else '')
 raffle_tick = ('<span>&#127873; Free-to-enter <b>Community Raffle</b></span>'
                if RAFFLE["live"] else '')
 TICKER = f"""<div class="ticker" aria-hidden="true"><div class="ticker-track">
-  <span>&#127942; <b>$50,000</b> wager leaderboard &mdash; live now</span><span>&#127920; <b>20% deposit match</b> + up to <b>500 free spins</b> at $2</span><span>&#127919; Claim up to <b>$11,350</b> in wager milestones</span><span>&#128085; Free <b>max win merch</b> &mdash; 16 exclusive designs</span><span>&#128142; <b>VIP transfer</b> from any casino</span>{raffle_tick}<span>&#128176; Rakeback every <b>30 minutes</b></span>
-  <span>&#127942; <b>$50,000</b> wager leaderboard &mdash; live now</span><span>&#127920; <b>20% deposit match</b> + up to <b>500 free spins</b> at $2</span><span>&#127919; Claim up to <b>$11,350</b> in wager milestones</span><span>&#128085; Free <b>max win merch</b> &mdash; 16 exclusive designs</span><span>&#128142; <b>VIP transfer</b> from any casino</span>{raffle_tick}<span>&#128176; Rakeback every <b>30 minutes</b></span>
+  {promo_tick}<span>&#127942; <b>$50,000</b> wager leaderboard &mdash; live now</span><span>&#127920; <b>20% deposit match</b> + up to <b>500 free spins</b> at $2</span><span>&#127919; Claim up to <b>$11,350</b> in wager milestones</span><span>&#128085; Free <b>max win merch</b> &mdash; 16 exclusive designs</span><span>&#128142; <b>VIP transfer</b> from any casino</span>{raffle_tick}<span>&#128176; Rakeback every <b>30 minutes</b></span>
+  {promo_tick}<span>&#127942; <b>$50,000</b> wager leaderboard &mdash; live now</span><span>&#127920; <b>20% deposit match</b> + up to <b>500 free spins</b> at $2</span><span>&#127919; Claim up to <b>$11,350</b> in wager milestones</span><span>&#128085; Free <b>max win merch</b> &mdash; 16 exclusive designs</span><span>&#128142; <b>VIP transfer</b> from any casino</span>{raffle_tick}<span>&#128176; Rakeback every <b>30 minutes</b></span>
 </div></div>"""
 
 
