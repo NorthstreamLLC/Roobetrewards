@@ -162,7 +162,7 @@
       const d = new Date(Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate() + 1));
       return d;
     }
-    if (kind === 'weekly') { // Saturday midnight UTC
+    if (kind === 'weekly') { // Sunday 00:00 UTC = Saturday 19:00 EST
       const d = new Date(Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate()));
       d.setUTCDate(d.getUTCDate() + ((7 - d.getUTCDay()) % 7 || 7));
       while (d.getUTCDay() !== 0) d.setUTCDate(d.getUTCDate() + 1);
@@ -1335,12 +1335,23 @@ document.querySelectorAll('.flip').forEach(c => {
 // ===== click-to-copy codes ([data-copy]) =====
 (function () {
   document.querySelectorAll('[data-copy]').forEach(el => {
-    el.addEventListener('click', () => {
-      const code = el.dataset.copy, done = () => {
+    const status = document.createElement('span');
+    status.setAttribute('role', 'status');
+    status.setAttribute('aria-live', 'polite');
+    status.style.cssText = 'display:block;font-size:.85rem;line-height:1.5;margin-top:6px;color:var(--muted)';
+    el.insertAdjacentElement('afterend', status);
+    el.addEventListener('click', async () => {
+      const code = el.dataset.copy;
+      el.classList.remove('copied');
+      try {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('Clipboard unavailable');
+        await navigator.clipboard.writeText(code);
         el.classList.add('copied');
+        status.textContent = 'Copied code ' + code + '.';
         setTimeout(() => el.classList.remove('copied'), 1400);
-      };
-      if (navigator.clipboard) navigator.clipboard.writeText(code).then(done, done); else done();
+      } catch {
+        status.textContent = 'Could not copy automatically. Enter code ' + code + ' manually.';
+      }
     });
   });
 })();
