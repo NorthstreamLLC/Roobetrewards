@@ -1339,7 +1339,7 @@ document.querySelectorAll('.flip').forEach(c => {
     status.setAttribute('role', 'status');
     status.setAttribute('aria-live', 'polite');
     status.style.cssText = 'display:block;font-size:.85rem;line-height:1.5;margin-top:6px;color:var(--muted)';
-    el.insertAdjacentElement('afterend', status);
+    el.parentElement.insertAdjacentElement('beforeend', status);
     el.addEventListener('click', async () => {
       const code = el.dataset.copy;
       el.classList.remove('copied');
