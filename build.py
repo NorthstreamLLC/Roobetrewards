@@ -3661,7 +3661,7 @@ lastmods = {
     f"{SITE}/free-spins": "2026-11-05",
     f"{SITE}/roobet-deposit-bonus-free-spins": "2026-11-05",
     f"{SITE}/how-to-deposit-on-roobet": "2026-11-05",
-    f"{SITE}/exclusive-promotions": "2026-11-25",
+    f"{SITE}/exclusive-promotions": "2026-12-01",
     f"{SITE}/roobet-wagering-requirements": "2026-10-07",
     f"{SITE}/how-to-enable-roobet-2fa": "2026-10-07",
     f"{SITE}/roobet-restricted-countries": "2026-11-25",
