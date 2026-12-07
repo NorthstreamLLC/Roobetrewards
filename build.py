@@ -1085,6 +1085,7 @@ PAGES["index.html"] = dict(
           <li>Exclusive designs for <b>Pragmatic Play, Hacksaw &amp; Nolimit City</b> slots</li>
           <li>On code <b>DAILY</b> or <b>ELITE</b></li>
           <li>Verified against your Roobet account</li>
+          <li>Want gear now? Shop official merch at <a href="https://roobet.style" target="_blank" rel="noopener">roobet.style</a></li>
         </ul>
         <a class="perk-btn" href="/max-win-merch">View the merch {ARR}</a>
       </div>
@@ -1457,6 +1458,37 @@ MERCH = [
 ]
 shirt_cards = "".join(f"""<a class="card rv d{i%3+1}" href="{slug}-max-win-shirt.html"><div class="glow"></div><img src="assets/{img}" alt="{name} Max Win Shirt — exclusive {prov} merch" loading="lazy" style="border-radius:12px;margin-bottom:16px;filter:drop-shadow(0 12px 30px rgba(0,0,0,.45))"><h3>{name} Max Win Shirt</h3><p>{prov}</p><span class="more">View shirt {ARR}</span></a>""" for i, (slug, name, prov, img) in enumerate(MERCH))
 shirt_cards += f"""<div class="card rv center" style="display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:280px"><div class="ic">🔒</div><h3>8 More Designs</h3><p>Revealed as they drop — keep hitting max wins.</p></div>"""
+# ================= OFFICIAL ROOBET MERCH (roobet.style) =================
+# Roobet's own Shopify store. Shown as a showcase only: products are bought and
+# shipped there, not part of the free Max Win program. Images load from Shopify's
+# CDN at display size. Prices checked Dec 2026 — refresh when they change.
+ROOBET_STYLE = "https://roobet.style"
+_RS_CDN = "https://cdn.shopify.com/s/files/1/0730/3476/0485/files/"
+ROOBET_STYLE_ITEMS = [
+    ("roo-drip-hoodie", "Roo Drip Hoodie", "$60", "DSC04119.jpg?v=1719013329"),
+    ("roobet-varsity-jacket", "Roobet Varsity Jacket", "$195", "DSC04190.jpg?v=1719014786"),
+    ("roobet-varsity", "Roobet Varsity Baseball Jersey", "$50", "DSC04229.jpg?v=1720071069"),
+    ("roo-tee", "Roo Tee", "$30", "DSC04175_841bcc2c-8a2f-4303-aab0-715bcc3b62e8.jpg?v=1720631075"),
+    ("the-roobet-cap", "Roobet Caps", "$19.99", "DSC043202_1.jpg?v=1720804133"),
+    ("roobet-mousepads", "Roobet Mousepads", "$25", "MP_MOCK_09.jpg?v=1748467238"),
+]
+def roobet_style_section():
+    items = "".join(
+        f'<a class="rs-item rv" href="{ROOBET_STYLE}/products/{h}" target="_blank" rel="noopener">'
+        f'<span class="rs-img"><img src="{_RS_CDN}{img}&amp;width=600" alt="{t} from the official Roobet merch store" '
+        f'width="600" height="600" loading="lazy" decoding="async"></span>'
+        f'<span class="rs-t">{t}</span><span class="rs-p">{price}</span></a>'
+        for h, t, price, img in ROOBET_STYLE_ITEMS)
+    return f"""<section class="rs-sec"><div class="wrap">
+  <div class="rs-head rv">
+    <div><span class="eyebrow">Official Roobet Store</span><h2>Want Roobet gear now? Shop roobet.style</h2>
+    <p class="lead">Hoodies, varsity jackets, tees and caps from Roobet&rsquo;s own merch store. These are <b>bought and shipped by Roobet</b> &mdash; separate from the free Max Win shirts above, which you can only win.</p></div>
+    <a class="btn btn-gold" href="{ROOBET_STYLE}/collections/all" target="_blank" rel="noopener">Shop all at roobet.style {ARR}</a>
+  </div>
+  <div class="rs-grid">{items}</div>
+  <p class="rs-note rv">Prices shown in USD as listed on roobet.style and may change. Orders, sizing, shipping and returns are handled by Roobet&rsquo;s store, not RoobetHub.</p>
+</div></section>"""
+
 PAGES["max-win-merch.html"] = dict(
     title="Roobet Max Win Merch — Free Shirts for Every Max Win",
     desc="Hit a max win on Pragmatic Play, Hacksaw or Nolimit City slots under code ELITE or DAILY and get exclusive Max Win Merch shipped free. 16 exclusive shirt designs to collect.",
@@ -1481,6 +1513,8 @@ PAGES["max-win-merch.html"] = dict(
     <div class="step rv d3"><h3>Get Your Shirt</h3><p>We ship the exclusive design for that game — completely free.</p></div>
   </div>
 </div></section>
+
+{roobet_style_section()}
 
 {cta_banner("The Rarest Merch in Gambling","You can't buy these shirts. You can only win them. Join with ELITE or DAILY and start hunting.")}
 """)
