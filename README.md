@@ -31,7 +31,7 @@ structure lives in `build.py`; run `python3 build.py` to regenerate all pages.
 
 ---
 
-## 2. URL map (30 pages)
+## 2. URL map (45 pages)
 
 Slugs are extensionless (`vercel.json` → `cleanUrls`). **Keep these URLs.** Renaming any of them
 costs existing Google rankings unless we add 301 redirects.
@@ -44,12 +44,20 @@ costs existing Google rankings unless we add 301 redirects.
 `/how-to-deposit-on-roobet` · `/how-to-kyc-on-roobet` · `/how-to-withdraw-on-roobet`
 `/roobet-rewards-guide` · `/best-roobet-slots` · `/roobet-vip-program-rank-system`
 `/roobet-rakeback-cashback-bonus-schedule` · `/roobet-deposit-bonus-free-spins`
-`/when-can-you-receive-tips-roobet`
+`/when-can-you-receive-tips-roobet` · `/roobet-wagering-requirements`
+`/how-to-enable-roobet-2fa` · `/roobet-restricted-countries`
+`/roobet-promo-codes-vs-referral-codes` · `/roobet-rewards-vs-rakeback-vip`
+`/roobet-vault-instant-rakeback-guide` · `/roobet-deposit-withdrawal-limits-fees-times`
+`/roobet-vs-stake-rewards-kyc-withdrawals`
 
 **Merch (one per shirt)**
 `/le-bandit-max-win-shirt` · `/six-six-six-max-win-shirt` · `/gates-of-olympus-max-win-shirt`
 `/sweet-bonanza-max-win-shirt` · `/sugar-rush-max-win-shirt` · `/big-bass-max-win-shirt`
 `/mental-max-win-shirt` · `/rip-city-benny-the-beer-max-win-shirt`
+
+**Trust, promotions & media**
+`/exclusive-promotions` · `/transparency` · `/youtube` · `/about` · `/editorial-policy`
+`/affiliate-disclosure` · `/responsible-gambling`
 
 **Hidden:** `/admin.html` (noindex, admin-key protected — do not link it)
 
