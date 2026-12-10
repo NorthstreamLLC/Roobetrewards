@@ -2232,6 +2232,7 @@ PAGES["contact.html"] = dict(
 
 # ================= BLOG =================
 BLOG_POSTS = [
+    ("roobet-rewards-not-showing", "Roobet Rewards Not Showing? Rakeback & Vault Checks", "A practical troubleshooting guide for missing Instant Rakeback, Vault claims, daily or weekly bonuses and separate code DAILY community rewards.", "2026-12-10", "8 min read", "🔎"),
     ("roobet-vault-instant-rakeback-guide", "Roobet Vault & Instant Rakeback Explained", "How Roobet's Instant Rakeback, Vault claims, daily, weekly and monthly rewards fit together — including claim windows, expiry rules and rakeboosts.", "2026-12-07", "9 min read", "🔓"),
     ("roobet-deposit-withdrawal-limits-fees-times", "Roobet Deposit & Withdrawal Limits, Fees and Times", "A source-checked guide to Roobet cashier limits, crypto network fees, deposit confirmations, wagering requirements and realistic withdrawal timing.", "2026-12-07", "10 min read", "↔️"),
     ("roobet-vs-stake-rewards-kyc-withdrawals", "Roobet vs Stake: Rewards, KYC & Withdrawals", "Roobet and Stake compared using their current help-centre information: rewards, VIP access, verification, crypto withdrawals, fees and account requirements.", "2026-12-07", "11 min read", "⚖️"),
@@ -2346,6 +2347,79 @@ PAGES["roobet-vault-instant-rakeback-guide.html"] = dict(
   <div class="faq rv" style="max-width:none">{vault_faq_html}</div>
 </article></section>
 {cta_banner("Check Every Reward Layer","Compare Roobet's account rewards with the separate leaderboard, milestones and community benefits available under code DAILY.")}
+""")
+
+# ================= BLOG: REWARDS NOT SHOWING =================
+missing_rewards_faq = [
+    ("Why is my Roobet Instant Rakeback not showing?", "Open the authenticated Rewards page and check whether the current claim window has completed. Instant Rakeback depends on eligible account activity and the live account screen controls the amount available."),
+    ("Why did a Roobet Vault reward disappear?", "Roobet's current Rewards guide says each unlocked Vault reward expires 24 hours after it becomes available. Check the Vault calendar and countdown in your own account."),
+    ("Why is my weekly or monthly bonus different from another player's?", "Roobet describes reward calculations as account-specific. Activity, game category, rank and account performance can affect values, so another player's screenshot is not a reliable estimate for your account."),
+    ("Do RoobetHub leaderboard rewards appear in the Roobet Vault?", "No. RoobetHub community rewards such as the leaderboard and wager milestones are separate programs. Use the relevant RoobetHub page and terms rather than expecting them inside Roobet's Vault."),
+    ("Can RoobetHub support fix a missing Roobet reward?", "No. RoobetHub cannot access accounts, balances or reward calculations. Use Roobet's official support through the authenticated site for account-specific help."),
+]
+missing_rewards_faq_html = "".join(f'<details class="rv"><summary>{q}</summary><div class="a">{a}</div></details>' for q, a in missing_rewards_faq)
+
+PAGES["roobet-rewards-not-showing.html"] = dict(
+    title="Roobet Rewards Not Showing? Rakeback & Vault Checks",
+    desc="Roobet rewards not showing? Check Instant Rakeback timing, Vault expiry, daily and weekly bonus windows, rakeboosts and separate community rewards.",
+    kw="roobet rewards not showing, roobet rakeback not showing, roobet vault missing, roobet bonus not showing, roobet rewards pending",
+    schema=[
+        {"@context": "https://schema.org", "@type": "Article",
+         "headline": "Roobet Rewards Not Showing? Rakeback and Vault Checks",
+         "description": "A source-checked troubleshooting guide for missing Roobet Instant Rakeback, Vault claims and recurring rewards.",
+         "datePublished": "2026-12-10", "dateModified": "2026-12-10",
+         "image": SITE + "/assets/og-image.png"},
+        {"@context": "https://schema.org", "@type": "FAQPage",
+         "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in missing_rewards_faq]},
+    ],
+    og_type="article",
+    body=f"""
+<section class="page-hero"><div class="wrap">
+  <p class="breadcrumb rv"><a href="/">Home</a> / <a href="/blog">Blog</a> / Rewards Not Showing</p>
+  <span class="eyebrow rv">🔎 Troubleshooting Guide · Published 10 December 2026</span>
+  <h1 class="rv d1">Roobet Rewards <span class="grad">Not Showing?</span></h1>
+  <p class="lead rv d2">A missing reward can mean the claim window has not opened, a Vault entry expired, the activity did not qualify or the reward belongs to a separate program. Start with the screen that actually operates the claim.</p>
+</div></section>
+
+<section style="padding-top:10px"><article class="wrap" style="max-width:900px">
+  <div class="card rv" style="border-color:rgba(255,199,0,.35)"><h2 style="font-size:1.25rem;margin-bottom:10px">Start here</h2><p>Open Roobet's authenticated Rewards page and read the status beside the exact reward. Do not compare your account with a streamer screenshot, a different rank or an expired promotion. RoobetHub cannot see or alter the account calculation.</p></div>
+
+  <h2 class="rv" style="margin-top:48px">1. Confirm Which Reward Is Missing</h2>
+  <p class="rv" style="color:var(--muted)">Roobet's own reward screen can contain Instant Rakeback, Vault entries and recurring daily, weekly or monthly rewards. RoobetHub separately operates community programs such as the <a href="/leaderboard" style="color:var(--gold);font-weight:700">$50,000 leaderboard</a>, <a href="/wager-milestones" style="color:var(--gold);font-weight:700">wager milestones</a> and eligible <a href="/max-win-merch" style="color:var(--gold);font-weight:700">Max Win Merch</a>.</p>
+  <p class="rv" style="color:var(--muted)">A community reward will not appear in the Roobet Vault simply because both programs use the same account. Check the page and terms belonging to the reward you are trying to claim.</p>
+
+  <h2 class="rv" style="margin-top:48px">2. Check the Claim Window and Countdown</h2>
+  <p class="rv" style="color:var(--muted)">Roobet's current Rewards guide says Instant Rakeback can be claimed every 30 minutes. The Vault uses three daily unlocks, opening every eight hours from 00:00 UTC. Daily, weekly and monthly rewards follow their own release schedules.</p>
+  <p class="rv" style="color:var(--muted)">A countdown still running usually means the reward is not ready. A blank or changed value after the window can mean the claim was credited, moved into the Vault or expired. Use the transaction and reward history available in the account before assuming the balance was lost.</p>
+
+  <h2 class="rv" style="margin-top:48px">3. Check Whether a Vault Entry Expired</h2>
+  <p class="rv" style="color:var(--muted)">Under Roobet's published schedule, each unlocked Vault reward expires 24 hours after it becomes available. The Vault cannot be claimed all at once, so later calendar entries can remain locked even after an earlier claim is taken.</p>
+  <ol class="rv" style="color:var(--muted);line-height:1.9;padding-left:24px"><li>Open the Vault calendar in the authenticated account.</li><li>Check the status and timer on the exact entry.</li><li>Confirm whether the entry says locked, available, claimed or expired.</li><li>Save the non-sensitive status and time if official support needs to investigate.</li></ol>
+
+  <h2 class="rv" style="margin-top:48px">4. Separate Rakeback From Rakeboosts</h2>
+  <p class="rv" style="color:var(--muted)">A rakeboost changes the percentage applied to eligible Instant Rakeback during its active period. It is not a separate cash reward. Roobet also says multiple boosts do not stack or queue; when several are active, only the highest percentage applies.</p>
+  <p class="rv" style="color:var(--muted)">If a boost is visible but the available claim seems lower than expected, do not estimate the balance from total wagering alone. The authenticated calculation controls, and eligibility can differ by activity and game category.</p>
+
+  <h2 class="rv" style="margin-top:48px">5. Check Activity and Account Eligibility</h2>
+  <p class="rv" style="color:var(--muted)">A deposit does not automatically create every reward. The calculation can depend on eligible wagering, rank, game category and the terms active on the account. Pending game rounds, unsettled sportsbook bets, verification checks or a restricted feature can also affect what is currently available.</p>
+  <p class="rv" style="color:var(--muted)">Do not create another account, alter identity details or increase wagering to force a reward to appear. Those actions can create additional compliance problems without resolving the original status.</p>
+
+  <h2 class="rv" style="margin-top:48px">6. Contact the Correct Support Team</h2>
+  <p class="rv" style="color:var(--muted)">For a Roobet-operated Vault, rakeback or recurring bonus, use Roobet's official support through the authenticated site. For a RoobetHub leaderboard, milestone or merch claim, use the contact route published on the relevant RoobetHub page.</p>
+  <p class="rv" style="color:var(--muted)">Never send a password, authentication code, wallet recovery phrase or identity document to an affiliate, streamer, Discord moderator or Telegram user. RoobetHub cannot approve KYC or change a Roobet balance.</p>
+
+  <h2 class="rv" style="margin-top:48px">What to Include in a Support Request</h2>
+  <ul class="rv" style="color:var(--muted);line-height:1.9;padding-left:24px"><li>The reward name and the status shown in the account.</li><li>The date, time and timezone when the issue appeared.</li><li>Whether the timer was locked, available, claimed or expired.</li><li>A transaction or claim reference when one exists.</li><li>A screenshot with balances, email, wallet addresses and personal details hidden unless official support specifically requests them through a secure channel.</li></ul>
+
+  <h2 class="rv" style="margin-top:48px">Official Source and Review Date</h2>
+  <p class="rv" style="color:var(--muted)">Reviewed 10 December 2026 against Roobet's official <a href="{ROOBET_REWARDS_SOURCE}" target="_blank" rel="noopener noreferrer" style="color:var(--gold)">Rewards Explained</a> article. Reward calculations, timings and availability can change. Your authenticated account and official support control account-specific outcomes.</p>
+
+  <h2 class="rv" style="margin-top:48px">Missing Roobet Rewards FAQ</h2>
+  <div class="faq rv" style="max-width:none">{missing_rewards_faq_html}</div>
+
+  <p class="rv" style="color:var(--muted);margin-top:36px">For the complete timing map, read the <a href="/roobet-vault-instant-rakeback-guide" style="color:var(--gold);font-weight:700">Vault and Instant Rakeback guide</a>. To separate platform rewards from creator-code benefits, use <a href="/roobet-rewards-vs-rakeback-vip" style="color:var(--gold);font-weight:700">Roobet rewards vs rakeback vs VIP</a>.</p>
+</article></section>
+{cta_banner("Compare the Reward Layers","Check the live Roobet reward screen first, then use the separate RoobetHub pages for leaderboard, milestone and community claims.")}
 """)
 
 # ================= BLOG: DEPOSIT & WITHDRAWAL LIMITS =================
@@ -3913,7 +3987,7 @@ urls = [SITE + "/"] + [SITE + "/" + f[:-5] for f in PAGES if f != "index.html"]
 # bump a page's date ONLY when its content really changed
 lastmods = {
     f"{SITE}/": "2026-11-05",
-    f"{SITE}/blog": "2026-12-07",
+    f"{SITE}/blog": "2026-12-10",
     f"{SITE}/how-to-withdraw-on-roobet": "2026-11-25",
     f"{SITE}/how-to-kyc-on-roobet": "2026-11-25",
     f"{SITE}/transparency": "2026-11-25",
@@ -3930,6 +4004,7 @@ lastmods = {
     f"{SITE}/roobet-promo-codes-vs-referral-codes": "2026-11-16",
     f"{SITE}/roobet-rewards-vs-rakeback-vip": "2026-11-24",
     f"{SITE}/roobet-vault-instant-rakeback-guide": "2026-12-07",
+    f"{SITE}/roobet-rewards-not-showing": "2026-12-10",
     f"{SITE}/roobet-deposit-withdrawal-limits-fees-times": "2026-12-07",
     f"{SITE}/roobet-vs-stake-rewards-kyc-withdrawals": "2026-12-07",
     f"{SITE}/roobet-rakeback-cashback-bonus-schedule": "2026-11-16",
