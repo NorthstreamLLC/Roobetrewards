@@ -20,7 +20,11 @@ Old domain roobetcasinorewards.com 301s here (Search Console change of address d
   Optional promo keys: `link`/`link_label` (buttons go there), `deadline`, `stat_rows`,
   and `pitch`/`tiers`/`calendar`/`fine` (wide feature layout on /exclusive-promotions).
 - `PAYOUTS` (ledger), `TRANSPARENCY` (rolling counter: base + rate/month + since date),
-  `RAFFLE` (`live` flag gates raffle mentions), `ROOBET_STYLE_ITEMS` (roobet.style showcase).
+  `RAFFLE` (`live` flag gates raffle mentions; while False, nav/lists say "Stream Giveaways"
+  via `GIVE_NAME`/`GIVE_SHORT`/`GIVE_LONG`), `ROOBET_STYLE_ITEMS` (roobet.style showcase).
+- `MERCH` (live shirt designs, near the top) drives every design count via `MERCH_LIVE`;
+  `MERCH_PLANNED` = 16 sets the locked "N more designs" card. Add a shirt there, not in copy.
+- Roobet *affiliate* links need `rel="nofollow sponsored"`; help.roobet.com citations don't.
 - Sitemap `lastmods` — bump a page's date only when its content really changed.
 
 ## Current offer facts (keep consistent everywhere)
@@ -43,7 +47,6 @@ Old domain roobetcasinorewards.com 301s here (Search Console change of address d
 
 ## Open items
 - Month-by-month wager milestone figures (to replace the combined $131,640 ledger row).
-- Stale copy: Community Raffle still mentioned while RAFFLE live=False; "16 designs" vs 8 live shirts.
 - Advent Calendar (Dec 1–25) is in ACTIVE_PROMOS — move to PAST_PROMOS when it ends.
 
 ## Before pushing

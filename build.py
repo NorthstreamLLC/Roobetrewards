@@ -42,6 +42,52 @@ LOGO = """<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg
 CHEV = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>'
 ARR = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
+# ================= COMMUNITY RAFFLE =================
+# Everything about the raffle is set here — change it and it updates sitewide
+# (nav, homepage, the raffle page, the rewards list and the footer).
+#   prize   : headline prize, e.g. "$500" — leave "" to show no figure at all
+#   unit    : small label beside the prize, e.g. "CASH" — "" to hide
+RAFFLE = dict(
+    name="Community Raffle",
+    # Flip to True when a raffle is actually running in /admin.html. While it is
+    # False the site stops claiming one is open — the hero hook, the sitewide
+    # banner and the ticker line all drop out. The /giveaways page stays up
+    # (it also covers stream giveaways) and its widget reports the real state.
+    live=False,
+    prize="",
+    unit="",
+    short="Free to enter for active players",
+    blurb="Sign in with Kick and you're entered in one click. One entry per account, "
+          "drawn live on stream. No deposit, no catch &mdash; being an active player is the only requirement.",
+)
+RAFFLE_NOTE = (f'{RAFFLE["prize"]} {RAFFLE["unit"]} &middot; {RAFFLE["short"]}'.strip()
+               if RAFFLE["prize"] else RAFFLE["short"])
+
+# While no raffle is running, nav and reward lists point at /giveaways as stream
+# giveaways instead of advertising an open raffle.
+GIVE_NAME = RAFFLE["name"] if RAFFLE["live"] else "Stream Giveaways"
+GIVE_SHORT = RAFFLE["short"] if RAFFLE["live"] else "Live drops on the Kick stream"
+GIVE_LONG = ("Free to enter for active players. Sign in with Kick, enter in one click, winners drawn live on stream."
+             if RAFFLE["live"] else
+             "Giveaways and drops announced live on the DailyGambling Kick stream &mdash; being there is how you enter.")
+RAFFLE_IN_LIST = "the free-to-enter Community Raffle, " if RAFFLE["live"] else "stream giveaways, "
+
+# ================= MAX WIN MERCH DATA =================
+# Live shirt designs. MERCH_PLANNED is the full planned set; the rest show as a
+# locked "more designs" card until they drop.
+MERCH = [
+    ("le-bandit", "Le Bandit", "Hacksaw Gaming", "le-bandit-hacksaw.png"),
+    ("six-six-six", "Six Six Six", "Hacksaw Gaming", "six-six-six-hacksaw.png"),
+    ("gates-of-olympus", "Gates of Olympus", "Pragmatic Play", "gates-of-olympus-pragmatic.png"),
+    ("sweet-bonanza", "Sweet Bonanza", "Pragmatic Play", "sweet-bonanza-pragmatic.png"),
+    ("sugar-rush", "Sugar Rush", "Pragmatic Play", "sugar-rush-pragmatic.png"),
+    ("big-bass", "Big Bass", "Pragmatic Play", "big-bass-pragmatic.png"),
+    ("mental", "Mental", "Nolimit City", "mental-nolimit-city.png"),
+    ("rip-city-benny-the-beer", "RIP City &amp; Benny the Beer", "Hacksaw Gaming", "rip-city-and-benny-the-beer-hacksaw.png"),
+]
+MERCH_LIVE = len(MERCH)
+MERCH_PLANNED = 16
+
 MENU_ITEMS = [
     ("leaderboard.html", "🏆", "$50K Wager Leaderboard", "Monthly cash-prize race"),
     ("wager-milestones.html", "🎯", "Wager Milestones", "Up to $11,350 extra / month"),
@@ -49,7 +95,7 @@ MENU_ITEMS = [
     ("free-spins.html", "🎰", "Deposit Bonus & Free Spins", "20% match + up to 500 free spins"),
     ("elite-points.html", "⭐", "ELITE Points", "Redeem points for real prizes"),
     ("slot-challenges.html", "🎮", "Slot Challenges", "Complete challenges, win prizes"),
-    ("giveaways.html", "🎁", "Community Raffle", "Free to enter for active players"),
+    ("giveaways.html", "🎁", GIVE_NAME, GIVE_SHORT),
     ("roobet-rewards.html", "💰", "Roobet Rewards", "Rakeback, vault & bonuses"),
 ]
 
@@ -60,7 +106,7 @@ REWARD_BAR = [
     ("/free-spins", "Free Spins"),
     ("/max-win-merch", "Max Win Merch"),
     ("/vip-transfer", "VIP Transfer"),
-    ("/giveaways", "Community Raffle"),
+    ("/giveaways", GIVE_NAME),
 ]
 
 CHEV = ('<svg class="chev" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">'
@@ -89,7 +135,7 @@ REWARD_GROUPS = [
     ("Cash Rewards", [
         ("/leaderboard", "trophy", "gold", "$50K Wager Leaderboard", "Monthly wager race &mdash; $12,500 top prize"),
         ("/wager-milestones", "target", "red", "Wager Milestones", "$11,350 in guaranteed payouts"),
-        ("/giveaways", "gift", "pink", "Community Raffle", "Free to enter, drawn live on stream"),
+        ("/giveaways", "gift", "pink", GIVE_NAME, "Free to enter, drawn live on stream" if RAFFLE["live"] else "Live drops on stream"),
     ]),
     ("Perks &amp; Merch", [
         ("/free-spins", "spin", "green", "Deposit Bonus", "20% match + up to 500 spins at $2"),
@@ -239,7 +285,7 @@ REL_POOL = [
     ("Roobet Max Win Merch", SITE + "/max-win-merch"),
     ("ELITE Points Shop", SITE + "/elite-points"),
     ("Roobet Slot Challenges", SITE + "/slot-challenges"),
-    ("Community Raffle", SITE + "/giveaways"),
+    (GIVE_NAME, SITE + "/giveaways"),
     ("Roobet Rewards Explained", SITE + "/roobet-rewards"),
     ("Transfer Your VIP Status to Roobet", SITE + "/vip-transfer"),
     ("Roobet Guides & Blog", SITE + "/blog"),
@@ -502,26 +548,6 @@ def crumb(name):
 
 PAGES = {}
 
-# ================= COMMUNITY RAFFLE =================
-# Everything about the raffle is set here — change it and it updates sitewide
-# (nav, homepage, the raffle page, the rewards list and the footer).
-#   prize   : headline prize, e.g. "$500" — leave "" to show no figure at all
-#   unit    : small label beside the prize, e.g. "CASH" — "" to hide
-RAFFLE = dict(
-    name="Community Raffle",
-    # Flip to True when a raffle is actually running in /admin.html. While it is
-    # False the site stops claiming one is open — the hero hook, the sitewide
-    # banner and the ticker line all drop out. The /giveaways page stays up
-    # (it also covers stream giveaways) and its widget reports the real state.
-    live=False,
-    prize="",
-    unit="",
-    short="Free to enter for active players",
-    blurb="Sign in with Kick and you're entered in one click. One entry per account, "
-          "drawn live on stream. No deposit, no catch &mdash; being an active player is the only requirement.",
-)
-RAFFLE_NOTE = (f'{RAFFLE["prize"]} {RAFFLE["unit"]} &middot; {RAFFLE["short"]}'.strip()
-               if RAFFLE["prize"] else RAFFLE["short"])
 
 # ================= BANNERS =================
 # One clean banner component used across the site. Everything is optional except
@@ -866,21 +892,22 @@ hero_free = ("""<p class="hero-free rv d4">
 # ================= HOME =================
 faq_items = [
     ("What are the best Roobet casino rewards?",
-     "Players using code ELITE or DAILY on Roobet unlock the full $100,000 monthly rewards package: the $50,000 Wager Leaderboard, up to $11,350 in Wager Milestones, exclusive Free Spins sign-up bonuses, Max Win Merch, ELITE Points, slot challenges, the free-to-enter Community Raffle, and VIP status transfer — all stacked on top of Roobet's own rakeback, daily, weekly and monthly bonuses."),
+     "Players using code ELITE or DAILY on Roobet unlock the full $100,000 monthly rewards package: the $50,000 Wager Leaderboard, up to $11,350 in Wager Milestones, exclusive Free Spins sign-up bonuses, Max Win Merch, ELITE Points, slot challenges, " + RAFFLE_IN_LIST + "and VIP status transfer — all stacked on top of Roobet's own rakeback, daily, weekly and monthly bonuses."),
     ("How do I claim Roobet free spins?",
      "Sign up at Roobet with code DAILY and you get a 20% deposit match up to $500 — it maxes out on a $2,500 deposit. On top of that, free spins unlock as your all-time wager grows: 100 free spins at $10,000 wagered and 500 free spins at $50,000 wagered, each spin worth $2."),
     ("How does the $50,000 Wager Leaderboard work?",
      "Every dollar you wager on Roobet under code ELITE or DAILY earns you a spot on the monthly leaderboard. The top wagerers split $50,000 in prizes each month — climb the ranks for cash prizes, free spins and redeemable points."),
     ("Is there a Roobet sign-up bonus?",
      "Yes — new players joining with code DAILY get a one-time 20% deposit match up to $500 with no wagering requirement on the match, then 100 free spins at $10,000 wagered and 500 free spins at $50,000 wagered. You also go straight into every monthly reward program, on top of Roobet's instant rakeback claimable every 30 minutes."),
-    ("How does the Community Raffle work?",
-     "The Community Raffle is free to enter for active players — sign in with your Kick account on the raffle page and you're entered in one click, one entry per account, and winners are drawn live on stream. Stay active by watching DailyGambling on Kick, wagering under code DAILY or ELITE on Roobet, and taking part in the community, and you'll also earn ELITE Points redeemable for real prizes."),
     ("What is Roobet rakeback and how often can I claim it?",
      "Instant Rakeback is a percentage of your wagered amount, claimable every 30 minutes — and it never expires. Part is added instantly to your balance and part goes to your vault, which unlocks 3 claims per day. Rakeboosts of up to +20% multiply it further."),
     ("How do I get free Max Win Merch?",
-     "Hit a max win on any Pragmatic Play, Hacksaw or Nolimit City slot while playing under code ELITE or DAILY and we'll ship you an exclusive Max Win shirt for that game — free. There are 16 exclusive designs to collect."),
+     "Hit a max win on any Pragmatic Play, Hacksaw or Nolimit City slot while playing under code ELITE or DAILY and we'll ship you an exclusive Max Win shirt for that game — free. There are " + str(MERCH_LIVE) + " exclusive designs live now, with more on the way."),
     ("Can I transfer my VIP status to Roobet?",
      "Yes. If you hold VIP status at any other casino, you can transfer it directly to Roobet when you join under code ELITE or DAILY — keeping your level, rakeback rate and bonuses without starting over."),
+] + ([("How does the Community Raffle work?",
+     "The Community Raffle is free to enter for active players — sign in with your Kick account on the raffle page and you're entered in one click, one entry per account, and winners are drawn live on stream. Stay active by watching DailyGambling on Kick, wagering under code DAILY or ELITE on Roobet, and taking part in the community, and you'll also earn ELITE Points redeemable for real prizes.")]
+    if RAFFLE["live"] else []) + [
     ("I have a question — how do I reach the VIP team?",
      f"Message our VIP team directly on Telegram at <a href='{TELEGRAM}' target='_blank' rel='noopener'>t.me/casinoperks</a> or join the <a href='{DISCORD}' target='_blank' rel='noopener'>DailyGambling Discord</a> and open a ticket. The VIP team handles reward claims, VIP transfers, merch shipping and any questions about your account."),
 ]
@@ -905,12 +932,12 @@ reward_cards = "".join(f"""<a class="card rv d{i%3+1}" href="/{f[:-5]}"><div cla
     for i, (f, ic, t, d) in enumerate([
         ("leaderboard.html", "🏆", "$50,000 Wager Leaderboard", "Wager under code ELITE or DAILY and race for your share of $50,000 in cash prizes — paid out every single month."),
         ("wager-milestones.html", "🎯", "Wager Milestones", "Hit wager targets and claim up to an extra $11,350 each month. Every milestone pays — no raffles, no luck required."),
-        ("max-win-merch.html", "👕", "Max Win Merch", "Hit a max win on Pragmatic, Hacksaw or Nolimit slots and get an exclusive shirt shipped free. 16 designs to collect."),
+        ("max-win-merch.html", "👕", "Max Win Merch", "Hit a max win on Pragmatic, Hacksaw or Nolimit slots and get an exclusive shirt shipped free. " + str(MERCH_LIVE) + " designs live, more dropping."),
         ("free-spins.html", "🎰", "Deposit Bonus & Free Spins", "A 20% deposit match up to $500, then 100 free spins at $10,000 wagered and 500 more at $50,000 — every spin worth $2."),
         ("vip-transfer.html", "💎", "VIP Status Transfer", "Already VIP somewhere else? Transfer your status straight to Roobet and keep everything you've earned."),
         ("elite-points.html", "⭐", "ELITE Points", "Earn points by watching streams, wagering and staying active — then redeem them for real prizes via Slotessentials."),
         ("slot-challenges.html", "🎮", "Slot Challenges", "Complete casino challenges while you play and stack extra prizes on top of your regular rewards."),
-        ("giveaways.html", "🎁", "Community Raffle", "Free to enter for active players. Sign in with Kick, enter in one click, winners drawn live on stream."),
+        ("giveaways.html", "🎁", GIVE_NAME, GIVE_LONG),
         ("roobet-rewards.html", "💰", "Roobet Rewards System", "Instant rakeback every 30 minutes, daily/weekly/monthly bonuses, the Vault and rakeboosts up to +20% — fully explained."),
     ]))
 
@@ -936,8 +963,8 @@ promo_tick = (f'<span>&#127873; <b>{ACTIVE_PROMOS[0]["prize"]} {ACTIVE_PROMOS[0]
 raffle_tick = ('<span>&#127873; Free-to-enter <b>Community Raffle</b></span>'
                if RAFFLE["live"] else '')
 TICKER = f"""<div class="ticker" aria-hidden="true"><div class="ticker-track">
-  {promo_tick}<span>&#127942; <b>$50,000</b> wager leaderboard &mdash; live now</span><span>&#127920; <b>20% deposit match</b> + up to <b>500 free spins</b> at $2</span><span>&#127919; Claim up to <b>$11,350</b> in wager milestones</span><span>&#128085; Free <b>max win merch</b> &mdash; 16 exclusive designs</span><span>&#128142; <b>VIP transfer</b> from any casino</span>{raffle_tick}<span>&#128176; Rakeback every <b>30 minutes</b></span>
-  {promo_tick}<span>&#127942; <b>$50,000</b> wager leaderboard &mdash; live now</span><span>&#127920; <b>20% deposit match</b> + up to <b>500 free spins</b> at $2</span><span>&#127919; Claim up to <b>$11,350</b> in wager milestones</span><span>&#128085; Free <b>max win merch</b> &mdash; 16 exclusive designs</span><span>&#128142; <b>VIP transfer</b> from any casino</span>{raffle_tick}<span>&#128176; Rakeback every <b>30 minutes</b></span>
+  {promo_tick}<span>&#127942; <b>$50,000</b> wager leaderboard &mdash; live now</span><span>&#127920; <b>20% deposit match</b> + up to <b>500 free spins</b> at $2</span><span>&#127919; Claim up to <b>$11,350</b> in wager milestones</span><span>&#128085; Free <b>max win merch</b> &mdash; {MERCH_LIVE} exclusive designs</span><span>&#128142; <b>VIP transfer</b> from any casino</span>{raffle_tick}<span>&#128176; Rakeback every <b>30 minutes</b></span>
+  {promo_tick}<span>&#127942; <b>$50,000</b> wager leaderboard &mdash; live now</span><span>&#127920; <b>20% deposit match</b> + up to <b>500 free spins</b> at $2</span><span>&#127919; Claim up to <b>$11,350</b> in wager milestones</span><span>&#128085; Free <b>max win merch</b> &mdash; {MERCH_LIVE} exclusive designs</span><span>&#128142; <b>VIP transfer</b> from any casino</span>{raffle_tick}<span>&#128176; Rakeback every <b>30 minutes</b></span>
 </div></div>"""
 
 
@@ -1108,7 +1135,7 @@ PAGES["index.html"] = dict(
   </div>
 
   <p class="also rv">Also included:
-    <a href="/giveaways">Community Raffle</a> &middot;
+    <a href="/giveaways">{GIVE_NAME}</a> &middot;
     <a href="/slot-challenges">Slot Challenges</a> &middot;
     <a href="/elite-points">ELITE Points</a> &middot;
     <a href="/roobet-rewards">Roobet Rewards System</a> &mdash; rakeback every 30 minutes, the Vault, and rakeboosts up to +20%.
@@ -1446,18 +1473,8 @@ merch_sets = [
 ]
 merch_html = "".join(f"""<div class="card rv d{i%2+1}"><div class="glow"></div><div class="ic">{ic}</div><h3>{t}</h3><p>{d}</p></div>""" for i, (t, ic, d) in enumerate(merch_sets))
 
-MERCH = [
-    ("le-bandit", "Le Bandit", "Hacksaw Gaming", "le-bandit-hacksaw.png"),
-    ("six-six-six", "Six Six Six", "Hacksaw Gaming", "six-six-six-hacksaw.png"),
-    ("gates-of-olympus", "Gates of Olympus", "Pragmatic Play", "gates-of-olympus-pragmatic.png"),
-    ("sweet-bonanza", "Sweet Bonanza", "Pragmatic Play", "sweet-bonanza-pragmatic.png"),
-    ("sugar-rush", "Sugar Rush", "Pragmatic Play", "sugar-rush-pragmatic.png"),
-    ("big-bass", "Big Bass", "Pragmatic Play", "big-bass-pragmatic.png"),
-    ("mental", "Mental", "Nolimit City", "mental-nolimit-city.png"),
-    ("rip-city-benny-the-beer", "RIP City &amp; Benny the Beer", "Hacksaw Gaming", "rip-city-and-benny-the-beer-hacksaw.png"),
-]
 shirt_cards = "".join(f"""<a class="card rv d{i%3+1}" href="{slug}-max-win-shirt.html"><div class="glow"></div><img src="assets/{img}" alt="{name} Max Win Shirt — exclusive {prov} merch" loading="lazy" style="border-radius:12px;margin-bottom:16px;filter:drop-shadow(0 12px 30px rgba(0,0,0,.45))"><h3>{name} Max Win Shirt</h3><p>{prov}</p><span class="more">View shirt {ARR}</span></a>""" for i, (slug, name, prov, img) in enumerate(MERCH))
-shirt_cards += f"""<div class="card rv center" style="display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:280px"><div class="ic">🔒</div><h3>8 More Designs</h3><p>Revealed as they drop — keep hitting max wins.</p></div>"""
+shirt_cards += f"""<div class="card rv center" style="display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:280px"><div class="ic">🔒</div><h3>{MERCH_PLANNED - MERCH_LIVE} More Designs</h3><p>Revealed as they drop — keep hitting max wins.</p></div>"""
 # ================= OFFICIAL ROOBET MERCH (roobet.style) =================
 # Roobet's own Shopify store. Shown as a showcase only: products are bought and
 # shipped there, not part of the free Max Win program. Images load from Shopify's
@@ -1491,14 +1508,14 @@ def roobet_style_section():
 
 PAGES["max-win-merch.html"] = dict(
     title="Roobet Max Win Merch — Free Shirts for Every Max Win",
-    desc="Hit a max win on Pragmatic Play, Hacksaw or Nolimit City slots under code ELITE or DAILY and get exclusive Max Win Merch shipped free. 16 exclusive shirt designs to collect.",
+    desc="Hit a max win on Pragmatic Play, Hacksaw or Nolimit City slots under code ELITE or DAILY and get exclusive Max Win Merch shipped free. " + str(MERCH_LIVE) + " exclusive shirt designs live now, more on the way.",
     kw="roobet max win merch, max win shirt, pragmatic play max win, hacksaw max win, nolimit max win, free merch casino",
     body=f"""
 <section class="page-hero"><div class="wrap">
   {crumb("Max Win Merch")}
-  <span class="eyebrow rv">👕 16 Exclusive Designs</span>
+  <span class="eyebrow rv">👕 {MERCH_LIVE} Exclusive Designs</span>
   <h1 class="rv d1">Hit a Max Win.<br><span class="grad">Get the Shirt.</span></h1>
-  <p class="lead rv d2">Every max win you hit on Roobet under code <b style="color:var(--gold)">ELITE</b> or <b style="color:var(--gold)">DAILY</b> earns you an exclusive Max Win shirt — shipped free, anywhere. Collect all 16.</p>
+  <p class="lead rv d2">Every max win you hit on Roobet under code <b style="color:var(--gold)">ELITE</b> or <b style="color:var(--gold)">DAILY</b> earns you an exclusive Max Win shirt — shipped free, anywhere. {MERCH_LIVE} designs are live and more drop as they&rsquo;re revealed.</p>
   <div class="hero-cta rv d3" style="justify-content:center"><a class="btn btn-gold btn-lg pulse" href="{ELITE}" rel="nofollow sponsored" target="_blank">Start Hunting Max Wins {ARR}</a></div>
 </div></section>
 
@@ -1581,7 +1598,7 @@ PAGES["vip-transfer.html"] = dict(
     </a>
     <a class="rwb" href="/giveaways">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9.5" width="18" height="11.5" rx="1.6"/><path d="M2.5 13.5h19"/><path d="M12 9.5V21"/><path d="M12 9.5S10.6 5.5 8.6 5.5a2 2 0 0 0 0 4Z"/><path d="M12 9.5s1.4-4 3.4-4a2 2 0 0 1 0 4Z"/></svg>
-      <span><b>Community</b>Raffle</span>
+      <span>{"<b>Community</b>Raffle" if RAFFLE["live"] else "<b>Stream</b>Giveaways"}</span>
     </a>
     <a class="rwb" href="/roobet-rewards">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.1 5.4 5.4 2.1-5.4 2.1L12 18l-2.1-5.4L4.5 10.5l5.4-2.1L12 3Z"/><path d="M19 17.5 19.7 19.3 21.5 20 19.7 20.7 19 22.5 18.3 20.7 16.5 20 18.3 19.3Z"/></svg>
@@ -2014,7 +2031,7 @@ for slug, name, prov, img in MERCH:
         title=(f"{name} Max Win Shirt — Free Roobet Merch"
                if len(name) > 13 else
                f"{name} Max Win Shirt — Free Roobet Merch | Code DAILY"),
-        desc=f"Hit a max win on {name} by {prov} while playing on Roobet under code DAILY or ELITE and get this exclusive {name} Max Win shirt shipped to you free. One of 16 designs to collect.",
+        desc=f"Hit a max win on {name} by {prov} while playing on Roobet under code DAILY or ELITE and get this exclusive {name} Max Win shirt shipped to you free. One of {MERCH_LIVE} designs live now.",
         kw=f"{name.lower()} max win shirt, {name.lower()} max win, {prov.lower()} max win merch, roobet max win merch, free casino merch",
         # Earned rewards are not sale products; retain WebPage, breadcrumbs and FAQ schema.
         body=(lambda shots: f"""
@@ -2072,7 +2089,7 @@ for slug, name, prov, img in MERCH:
 
   <div class="pd-more rv">
     <a class="btn btn-gold btn-lg pulse" href="{DAILY}" rel="nofollow sponsored" target="_blank">Play {name} on Roobet {ARR}</a>
-    <a class="btn btn-ghost btn-lg" href="/max-win-merch">All 16 Designs</a>
+    <a class="btn btn-ghost btn-lg" href="/max-win-merch">All {MERCH_LIVE} Designs</a>
   </div>
 </div></section>
 {merch_modal}
@@ -2876,7 +2893,7 @@ rw_faq = [
     ("Does Roobet have cashback?", "Yes — Roobet's cashback is called Instant Rakeback: a percentage of every wager comes back to you, claimable every 30 minutes, and it never expires. Part credits instantly and part flows to your Vault, which unlocks 3 claims per day. Rakeboosts of up to +20% multiply it."),
     ("When does Roobet release the monthly bonus?", "The monthly bonus is released on the 1st of every month at midnight UTC. The weekly bonus drops every Saturday at 7 PM EST / midnight UTC, and the daily bonus can be claimed every 24 hours at midnight UTC."),
     ("How does the Roobet VIP program and rank system work?", "Wagering levels up your account, and every rank-up pays a level-up bonus plus a +10% rakeboost for 60 minutes — the higher your level, the bigger your daily, weekly and monthly bonus percentages. Already VIP at another casino? You can transfer your status directly to Roobet under code DAILY or ELITE."),
-    ("What extra rewards do DAILY and ELITE players get?", "On top of Roobet's own system: the $50,000 monthly wager leaderboard, up to $11,350 in wager milestones, exclusive free spins, Max Win Merch, ELITE Points redeemable for real prizes, slot challenges and the free-to-enter Community Raffle — about $100,000 in total monthly rewards."),
+    ("What extra rewards do DAILY and ELITE players get?", "On top of Roobet's own system: the $50,000 monthly wager leaderboard, up to $11,350 in wager milestones, exclusive free spins, Max Win Merch, ELITE Points redeemable for real prizes, slot challenges and " + RAFFLE_IN_LIST.rstrip(", ") + " — about $100,000 in total monthly rewards."),
 ]
 rw_faq_html = "".join(f'<details class="rv"><summary>{q}</summary><div class="a">{a}</div></details>' for q, a in rw_faq)
 
@@ -2959,7 +2976,7 @@ slots_cards = "".join(f"""<div class="card rv d{i%2+1}"><div class="glow"></div>
 sl_faq = [
     ("What are the best slots on Roobet?", "Player favourites on Roobet include Gates of Olympus, Sweet Bonanza and Sugar Rush from Pragmatic Play, Le Bandit and Wanted Dead or a Wild from Hacksaw Gaming, and Mental from Nolimit City — a mix of high max win potential and bonus-round quality. The best slot for you depends on how much volatility you want."),
     ("Do slots count fully toward the leaderboard and milestones?", "Yes — slots and similar gameplay at 97% RTP or lower contribute at the full 100% rate to weighted wagering, which drives the $50,000 leaderboard and wager milestones. Games above 97% RTP contribute 50%, and 98%+ (mostly house games) contribute 10%."),
-    ("Which Roobet slots earn Max Win Merch?", "Hitting the max win on featured Pragmatic Play, Hacksaw Gaming or Nolimit City slots under code DAILY or ELITE earns you an exclusive free shirt for that game — 16 designs exist, including Gates of Olympus, Sweet Bonanza, Sugar Rush, Big Bass, Le Bandit, Six Six Six and Mental."),
+    ("Which Roobet slots earn Max Win Merch?", "Hitting the max win on featured Pragmatic Play, Hacksaw Gaming or Nolimit City slots under code DAILY or ELITE earns you an exclusive free shirt for that game — " + str(MERCH_LIVE) + " designs are live, including Gates of Olympus, Sweet Bonanza, Sugar Rush, Big Bass, Le Bandit, Six Six Six and Mental."),
     ("Are slot RTPs the same on Roobet as other casinos?", "Providers publish a default RTP for each game, and casinos may license certain RTP configurations. The figures listed here are the providers' standard published values — always check the in-game info panel for the exact RTP of the version you're playing."),
 ]
 sl_faq_html = "".join(f'<details class="rv"><summary>{q}</summary><div class="a">{a}</div></details>' for q, a in sl_faq)
@@ -3462,7 +3479,7 @@ watch_faq = [
     ("How do I know when DailyGambling is live?",
      "A green LIVE badge appears in the navigation of every page on this site the moment the stream goes live, and this page switches to LIVE NOW with the player ready to watch. You can also follow DailyGambling on Kick to get notified directly."),
     ("How do I enter the stream giveaways?",
-     "Giveaways are announced and dropped live on stream, so being present is how you enter. Between streams we also run a raffle on this site \u2014 sign in with your Kick account on the giveaways page and you are entered with one click, one entry per account."),
+     "Giveaways are announced and dropped live on stream, so being present is how you enter. When a raffle is running between streams, sign in with your Kick account on the giveaways page and you are entered with one click, one entry per account."),
     ("Do I earn rewards for watching the stream?",
      "Yes. Watch time on DailyGambling's Kick stream earns ELITE Points \u2014 50 points for every 15 minutes of activity \u2014 which you redeem in the ELITE Points Shop for free balance and bonus buys."),
 ]
@@ -3495,7 +3512,7 @@ PAGES["watch.html"] = dict(
    <div class="live-stats rv d3">
     <div class="ls-item" id="ls-watching" hidden><span>Watching</span><b>&mdash;</b></div>
     <div class="ls-item" id="ls-uptime" hidden><span>Uptime</span><b>&mdash;</b></div>
-    <div class="ls-item"><span>Community Raffle</span><b>Free entry</b></div>
+    {'<div class="ls-item"><span>Community Raffle</span><b>Free entry</b></div>' if RAFFLE["live"] else ''}
     <div class="ls-item"><span>Code</span><b class="gold">DAILY</b></div>
     <a class="btn btn-gold" href="{KICK}" target="_blank" rel="noopener">Follow on Kick</a>
    </div>
@@ -3571,7 +3588,7 @@ PAGES["watch.html"] = dict(
 
 <section class="watch-sec"><div class="wrap watch-wrap">
   <div class="cards c4">
-    <a class="card rv" href="/giveaways#raffle"><div class="ic">&#127881;</div><h3>Live giveaways</h3><p>Drops happen during stream &mdash; and our Kick-verified raffle runs on the site between them.</p><span class="more">{"Enter the raffle" if RAFFLE["live"] else "See the raffle"} {ARR}</span></a>
+    <a class="card rv" href="/giveaways#raffle"><div class="ic">&#127881;</div><h3>Live giveaways</h3><p>Drops happen during stream{" &mdash; and our Kick-verified raffle runs on the site between them" if RAFFLE["live"] else ", and a Kick-verified raffle runs on the site when one is open"}.</p><span class="more">{"Enter the raffle" if RAFFLE["live"] else "See the raffle"} {ARR}</span></a>
     <a class="card rv d1" href="/slot-challenges"><div class="ic">&#127918;</div><h3>Slot challenges</h3><p>Challenges get announced live. Complete them and claim extra prizes on top of your rewards.</p><span class="more">See challenges {ARR}</span></a>
     <a class="card rv d2" href="/leaderboard"><div class="ic">&#127942;</div><h3>Play the leaderboard</h3><p>Wager along under code DAILY and climb the $50,000 monthly board while you watch.</p><span class="more">Standings {ARR}</span></a>
     <a class="card rv d3" href="/youtube"><div class="ic">&#127909;</div><h3>Missed the stream?</h3><p>Recent uploads and full sessions land on the DailyGambling YouTube channel.</p><span class="more">Watch recent videos {ARR}</span></a>
@@ -3849,7 +3866,7 @@ PAGE_FAQS = {
  ("Does Max Win Merch cost anything to ship?",
   "No. Shipping is free worldwide on every verified Max Win Merch drop. You cannot buy these shirts anywhere — they are only earned."),
  ("How many Max Win Merch designs are there?",
-  "There are 16 exclusive designs planned across Pragmatic Play, Hacksaw Gaming and Nolimit City titles, released as they drop."),
+  f"{MERCH_LIVE} exclusive designs are live now across Pragmatic Play, Hacksaw Gaming and Nolimit City titles, with {MERCH_PLANNED - MERCH_LIVE} more planned and released as they drop."),
 ],
 "vip-transfer.html": [
  ("What do I need to transfer my VIP status to Roobet?",
