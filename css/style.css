@@ -373,6 +373,8 @@ h3{font-size:16px;font-weight:600;letter-spacing:-.01em}
 .mile .bar{height:7px;background:rgba(255,255,255,.06);border-radius:999px;overflow:hidden}
 .mile .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-soft));border-radius:999px;transform-origin:left;transition:width 1.1s cubic-bezier(.16,1,.3,1)}
 .mile p{font-size:13px}
+/* step lists reuse .mile with just a label + text: two columns, not the milestone grid */
+.mile:has(> .amt + p:last-child){grid-template-columns:minmax(2.5rem,max-content) 1fr}
 .pill{padding:8px 18px;border-radius:999px;font-size:12.5px;font-weight:600;text-align:center;white-space:nowrap;font-family:var(--mono);letter-spacing:.06em}
 .pill.claim{background:var(--gold);color:var(--bg);font-weight:700}
 .pill.locked{background:rgba(255,255,255,.04);color:var(--text-faint);border:1px solid var(--hairline)}

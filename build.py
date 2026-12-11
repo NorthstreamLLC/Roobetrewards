@@ -2743,6 +2743,7 @@ deposit_faq = [
     ("How long do Roobet deposits take?", "Crypto deposits are credited after network confirmation — usually within a few minutes. Bitcoin can take longer during network congestion; coins like Litecoin and Solana are typically near-instant."),
     ("Do I need to verify my account before depositing?", "You can deposit quickly after signing up, but verification (KYC) is required to withdraw — it's smart to complete it upfront. Our step-by-step guide at HowToKYC.com walks you through the whole process."),
     ("What is the minimum deposit on Roobet?", "Minimums are small and vary by cryptocurrency. New players on code DAILY get a 20% welcome match on their deposit, up to $500 in bonus — the cap is reached on a $2,500 deposit."),
+    ("How many confirmations does an ETH deposit need on Roobet?", "Three. Roobet's Help Center credits ETH, USDT and USDC deposits after 3 blockchain confirmations, and Bitcoin and XRP after 1. Send on the network Roobet shows for your deposit address, and only send supported coins — other tokens sent to the address are lost."),
     ("Can I deposit on Roobet without crypto?", "Yes — Roobet lets you buy crypto directly in the deposit window with a card via third-party on-ramp providers, which then credits your balance."),
 ]
 deposit_faq_html = "".join(f'<details class="rv"><summary>{q}</summary><div class="a">{a}</div></details>' for q, a in deposit_faq)
@@ -2754,7 +2755,7 @@ PAGES["how-to-deposit-on-roobet.html"] = dict(
     schema=[
         {"@context": "https://schema.org", "@type": "Article",
          "headline": "How to Deposit on Roobet — Step-by-Step Guide",
-         "datePublished": "2026-07-21", "dateModified": "2026-07-21",
+         "datePublished": "2026-07-21", "dateModified": "2026-12-10",
          "author": {"@type": "Organization", "name": "RoobetHub"},
          "publisher": {"@type": "Organization", "name": "RoobetHub", "logo": {"@type": "ImageObject", "url": SITE + "/assets/apple-touch-icon.png"}},
          "image": SITE + "/assets/og-image.png"},
@@ -2767,7 +2768,7 @@ PAGES["how-to-deposit-on-roobet.html"] = dict(
   <p class="breadcrumb rv"><a href="/">Home</a> / <a href="/blog">Blog</a> / How to Deposit on Roobet</p>
   <span class="eyebrow rv">💳 Guide · 5 min read</span>
   <h1 class="rv d1">How to Deposit on <span class="grad">Roobet</span></h1>
-  <p class="lead rv d2">Everything you need to make your first deposit — from creating your account to the 20% deposit match and up to 500 free spins on top of it. Updated November 2026.</p>
+  <p class="lead rv d2">Everything you need to make your first deposit — from creating your account to the 20% deposit match and up to 500 free spins on top of it. Updated December 2026.</p>
 </div></section>
 
 <section style="padding-top:10px"><div class="wrap" style="max-width:860px">
@@ -2791,6 +2792,18 @@ PAGES["how-to-deposit-on-roobet.html"] = dict(
     <div class="mile rv d2"><span class="amt">4.3</span><p style="flex:1;color:var(--muted)">Send from your wallet or exchange. Account for the network fee so the full amount you intend arrives.</p></div>
     <div class="mile rv d3"><span class="amt">4.4</span><p style="flex:1;color:var(--muted)">Wait for confirmation — usually minutes. Your balance updates automatically.</p></div>
   </div>
+
+  <h2 class="rv" id="eth">Depositing Ethereum (ETH)</h2>
+  <p class="rv" style="color:var(--muted);margin:12px 0 20px">Roobet's Help Center lists Ethereum as <b style="color:var(--text)">ETH/Base/Arbitrum</b>, so you can fund your account with ETH as well as the USDT and USDC stablecoins. The flow is the same as any coin, with a few ETH-specific points:</p>
+  <div style="display:grid;gap:12px;margin:0 0 20px">
+    <div class="mile rv"><span class="amt">1</span><p style="flex:1;color:var(--muted)">Open <b style="color:var(--text)">Cashier &rarr; Deposit</b>, choose Ethereum and copy your Roobet deposit address.</p></div>
+    <div class="mile rv d1"><span class="amt">2</span><p style="flex:1;color:var(--muted)"><b style="color:var(--text)">Send on the network Roobet shows for that address.</b> Base and Arbitrum are separate networks from Ethereum mainnet &mdash; send from the same one, not just to the same-looking address.</p></div>
+    <div class="mile rv d2"><span class="amt">3</span><p style="flex:1;color:var(--muted)">Paste the address into your wallet's send field, enter the amount and send. Gas is paid by the sending wallet, and a higher fee confirms faster.</p></div>
+    <div class="mile rv d3"><span class="amt">4</span><p style="flex:1;color:var(--muted)">Your balance is credited after <b style="color:var(--text)">3 confirmations</b> &mdash; the same as USDT and USDC. Track the transaction on Etherscan with its transaction hash.</p></div>
+  </div>
+  <p class="rv" style="color:var(--muted);margin:0 0 14px"><b style="color:var(--text)">Only send supported coins.</b> Roobet accepts BTC, USDT, USDC, ETH, SOL, SUI, BNB, XRP, TRX, LTC and DOGE. Any other token sent to your ETH address is lost and isn't credited &mdash; so no other ERC-20 tokens, NFTs or wrapped coins.</p>
+  <p class="rv" style="color:var(--muted);margin:0 0 14px">Before you can withdraw or tip, you need to wager 100% of the crypto deposit. See the <a href="/roobet-wagering-requirements" style="color:var(--gold);font-weight:700">wagering requirements guide</a>, and the <a href="/roobet-deposit-withdrawal-limits-fees-times" style="color:var(--gold);font-weight:700">limits, fees and times guide</a> for the withdrawal side.</p>
+  <p class="rv" style="color:var(--muted);font-size:.9rem;margin:0 0 30px">Sources reviewed 10 December 2026: <a href="https://help.roobet.com/en/articles/4665363-depositing-to-roobet-using-cryptocurrency" target="_blank" rel="noopener">depositing with cryptocurrency</a>, <a href="https://help.roobet.com/en/articles/4694060-i-have-not-received-my-crypto-deposit" target="_blank" rel="noopener">crypto deposit not received</a>, <a href="https://help.roobet.com/en/articles/7046316-how-to-withdraw-via-cryptocurrency" target="_blank" rel="noopener">crypto withdrawals</a>.</p>
 
   <h2 class="rv">Step 5 — Make Your Deposit Work Harder</h2>
   <p class="rv" style="color:var(--muted);margin:12px 0 20px">This is where playing under code DAILY pays off. Your deposit gets a match straight away, and free spins unlock as your <b style="color:var(--text)">all-time</b> wager grows:</p>
@@ -4010,7 +4023,7 @@ lastmods = {
     f"{SITE}/transparency": "2026-11-25",
     f"{SITE}/free-spins": "2026-11-05",
     f"{SITE}/roobet-deposit-bonus-free-spins": "2026-11-05",
-    f"{SITE}/how-to-deposit-on-roobet": "2026-11-05",
+    f"{SITE}/how-to-deposit-on-roobet": "2026-12-10",
     f"{SITE}/exclusive-promotions": "2026-12-01",
     f"{SITE}/roobet-wagering-requirements": "2026-10-07",
     f"{SITE}/how-to-enable-roobet-2fa": "2026-10-07",
