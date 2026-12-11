@@ -26,6 +26,14 @@ Old domain roobetcasinorewards.com 301s here (Search Console change of address d
   `MERCH_PLANNED` = 16 sets the locked "N more designs" card. Add a shirt there, not in copy.
 - Roobet *affiliate* links need `rel="nofollow sponsored"`; help.roobet.com citations don't.
 - Sitemap `lastmods` — bump a page's date only when its content really changed.
+- Languages: a page dict can set `lang` ("es") and `alternates` (hreflang list). Spanish
+  pages: `como-retirar-en-roobet` mirrors `how-to-withdraw-on-roobet` — change facts in both.
+- Favicon: RH monogram (gold R, white H, navy disc), generated as `assets/rh-icon-*.png`,
+  `rh-logo-512.png`, `rh-apple-touch-180.png`, root `favicon.ico`; SVG written by build.py.
+  Never use Roobet's kangaroo chip as the favicon (it's roobet.com's own icon).
+  `/assets/*` is cached immutable for a year: changed assets need NEW filenames.
+- FAQ rich results: Google shows them only for government/health sites, so FAQ schema
+  won't produce SERP dropdowns. Phrase FAQ questions like Google's "People also ask".
 
 ## Current offer facts (keep consistent everywhere)
 - Welcome bonus (code DAILY): one-time 20% deposit match up to $500 (max on $2,500),
@@ -43,7 +51,7 @@ Old domain roobetcasinorewards.com 301s here (Search Console change of address d
 - Facts must come from official sources (help.roobet.com etc.) — never invent numbers.
 - SEO plan: one meaningful page update per week + one contextual link from owned sites
   (Slotessentials, HowToKYC.com, BigBassBlast). Done: restricted-countries,
-  promo-codes-vs-referral-codes, deposit guide ETH section (10 Dec 2026). Next up: Spanish withdrawal page.
+  promo-codes-vs-referral-codes, deposit guide ETH section, Spanish withdrawal page (10 Dec 2026). Next: pick new weekly updates.
 - Unconfirmed on help.roobet.com: minimum ETH deposit, which network to pick for ETH/Base/Arbitrum,
   ERC-20 address sharing. Don't state these until Roobet publishes them.
 
