@@ -43,7 +43,9 @@ Old domain roobetcasinorewards.com 301s here (Search Console change of address d
 - Facts must come from official sources (help.roobet.com etc.) — never invent numbers.
 - SEO plan: one meaningful page update per week + one contextual link from owned sites
   (Slotessentials, HowToKYC.com, BigBassBlast). Done: restricted-countries,
-  promo-codes-vs-referral-codes. Next up: Spanish withdrawal page, deposit guide ETH section.
+  promo-codes-vs-referral-codes, deposit guide ETH section (10 Dec 2026). Next up: Spanish withdrawal page.
+- Unconfirmed on help.roobet.com: minimum ETH deposit, which network to pick for ETH/Base/Arbitrum,
+  ERC-20 address sharing. Don't state these until Roobet publishes them.
 
 ## Open items
 - Month-by-month wager milestone figures (to replace the combined $131,640 ledger row).
