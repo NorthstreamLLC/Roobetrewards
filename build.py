@@ -309,7 +309,7 @@ def page_banner(slug):
         return ""                      # homepage carries the promo banner inline
     # both of these pages now render the banner design inline as their main block
     # (the live raffle widget / the active-promotions slot), so no extra one
-    if slug in ("exclusive-promotions", "giveaways", "about", "editorial-policy",
+    if slug in ("exclusive-promotions", "giveaways", "about", "editorial-policy", "como-retirar-en-roobet",
                 "affiliate-disclosure", "responsible-gambling"):
         return ""
     if slug in RAFFLE_BANNER_PAGES and RAFFLE["live"]:
@@ -347,7 +347,10 @@ def promo_modal_html():
   </div>
 </div>"""
 
-def shell(fname, title, desc, kw, body, schema=None, og_type="website", og_image=None):
+def shell(fname, title, desc, kw, body, schema=None, og_type="website", og_image=None,
+          lang="en", alternates=None):
+    # alternates: [(hreflang, absolute url), ...] for pages that exist in more than one
+    # language. Every version must list all versions (itself included) plus x-default.
     canon = SITE + ("/" if fname == "index.html" else "/" + fname[:-5])
     page_name = title.split(" — ")[0].split(" | ")[0]
     image_url = SITE + (og_image or "/assets/og-image.png")
@@ -363,7 +366,7 @@ def shell(fname, title, desc, kw, body, schema=None, og_type="website", og_image
         "name": title, "description": desc,
         "isPartOf": {"@id": SITE + "/#website"},
         "primaryImageOfPage": {"@type": "ImageObject", "url": image_url},
-        "inLanguage": "en",
+        "inLanguage": lang,
         "isRelatedTo": [{"@type": "WebPage", "name": n, "url": u} for n, u in REL_POOL if u.rstrip("/") != canon.rstrip("/")][:12],
     }
     if fname != "index.html":
@@ -389,6 +392,7 @@ def shell(fname, title, desc, kw, body, schema=None, og_type="website", og_image
         if "mainEntity" not in webpage and t in id_map:
             webpage["mainEntity"] = {"@id": s["@id"]}
         if t == "Article":
+            s["inLanguage"] = lang
             s["author"] = {"@id": SITE + "/#editorial-team"}
             s["publisher"] = {"@id": SITE + "/#org"}
             s["mainEntityOfPage"] = {"@id": canon + "#webpage"}
@@ -396,31 +400,42 @@ def shell(fname, title, desc, kw, body, schema=None, og_type="website", og_image
         graph.append(s)
 
     if article_entity:
+        ES_MONTHS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
+                     "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
         def _pretty_date(value):
             try:
                 parsed = date.fromisoformat(value)
+                if lang == "es":
+                    return f"{parsed.day} de {ES_MONTHS[parsed.month - 1]} de {parsed.year}"
                 return f"{parsed.day} {parsed.strftime('%B %Y')}"
             except (TypeError, ValueError):
                 return value or ""
         published = _pretty_date(article_entity.get("datePublished"))
         modified = _pretty_date(article_entity.get("dateModified"))
         dates = ""
+        L = (dict(pub="Publicado", rev="Revisado", by="Por", team="Equipo editorial de RoobetHub",
+                  how="Cómo verificamos la información de Roobet (en inglés)")
+             if lang == "es" else
+             dict(pub="Published", rev="Reviewed", by="By", team="RoobetHub Editorial Team",
+                  how="How we verify Roobet information"))
         if published:
-            dates += f"Published {published}"
+            dates += f"{L['pub']} {published}"
         if modified and modified != published:
-            dates += (" &middot; " if dates else "") + f"Reviewed {modified}"
+            dates += (" &middot; " if dates else "") + f"{L['rev']} {modified}"
         editorial_bar = f"""<section style="padding:0"><div class="wrap" style="max-width:860px">
   <div class="card" style="padding:14px 18px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap">
-    <p style="margin:0;color:var(--muted);font-size:.9rem">By <a href="/about" style="color:var(--gold);font-weight:700">RoobetHub Editorial Team</a>{(' &middot; ' + dates) if dates else ''}</p>
-    <p style="margin:0;font-size:.85rem"><a href="/editorial-policy" style="color:var(--gold)">How we verify Roobet information</a></p>
+    <p style="margin:0;color:var(--muted);font-size:.9rem">{L['by']} <a href="/about" style="color:var(--gold);font-weight:700">{L['team']}</a>{(' &middot; ' + dates) if dates else ''}</p>
+    <p style="margin:0;font-size:.85rem"><a href="/editorial-policy" style="color:var(--gold)">{L['how']}</a></p>
   </div>
 </div></section>"""
         body = body.replace("</section>", "</section>\n" + editorial_bar, 1)
 
     graph.insert(2, webpage)
+    hreflang_tags = "".join(f'\n<link rel="alternate" hreflang="{hl}" href="{u}">'
+                            for hl, u in (alternates or []))
     schema_tag = f'<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": graph})}</script>'
     return f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="{lang}">
 <head>
 <!-- Google Analytics is queued immediately, then downloaded after first render.
      Production hostnames only — Vercel preview deployments carry this same file,
@@ -452,7 +467,7 @@ def shell(fname, title, desc, kw, body, schema=None, og_type="website", og_image
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="keywords" content="{kw}">
-<link rel="canonical" href="{canon}">
+<link rel="canonical" href="{canon}">{hreflang_tags}
 <meta property="og:type" content="{og_type}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
@@ -2266,6 +2281,7 @@ BLOG_POSTS = [
     ("how-to-kyc-on-roobet", "Does Roobet Require ID? Roobet KYC Explained", "Which ID Roobet accepts, when it asks you to verify, how long review takes, and how to prepare your documents.", "2026-11-05", "6 min read", "🪪"),
     ("roobet-rewards-guide", "Roobet Rewards: The Complete Guide", "Every Roobet reward explained — rakeback & cashback, deposit bonus, daily/weekly/monthly bonus release times, the VIP program and rank system, plus the $100K monthly extras.", "2026-08-07", "7 min read", "💰"),
     ("best-roobet-slots", "Best Roobet Slots to Play", "The best slots on Roobet right now — RTP, max win potential, and which ones earn you free Max Win Merch under code DAILY or ELITE.", "2026-08-07", "6 min read", "🎰"),
+    ("como-retirar-en-roobet", "Cómo Retirar en Roobet (Español)", "The withdrawal guide in Spanish: the 100% wager rule, confirmations, minimums and what to check when a withdrawal is stuck.", "2026-12-10", "7 min de lectura", "💸"),
     ("how-to-withdraw-on-roobet", "Roobet Withdrawal Guide: Times, Minimums & Rules", "Crypto withdrawal requirements, minimums, fees and how to troubleshoot pending or uncredited transfers.", "2026-11-06", "7 min read", "💸"),
 ]
 def blog_card(post, i):
@@ -3072,6 +3088,7 @@ PAGES["how-to-withdraw-on-roobet.html"] = dict(
   <span class="eyebrow rv">💸 Guide · 7 min read · Updated 25 November 2026</span>
   <h1 class="rv d1">Roobet <span class="grad">Withdrawal</span> Guide: Times, Minimums &amp; Rules</h1>
   <p class="lead rv d2">You hit the win &mdash; now get it out clean. The exact rules Roobet applies before a cash-out, how long each coin takes, and what to fix when a withdrawal won't go through. Checked against Roobet's official Help Center.</p>
+  <p class="rv d2" style="font-size:.9rem;margin-top:10px"><a href="/como-retirar-en-roobet" hreflang="es" lang="es" style="color:var(--gold)">Lee esta guía en español</a></p>
 </div></section>
 
 <section style="padding-top:10px"><div class="wrap" style="max-width:860px">
@@ -3137,6 +3154,128 @@ PAGES["how-to-withdraw-on-roobet.html"] = dict(
 </div></section>
 
 {cta_banner("Win It, Then Withdraw It Clean","Join with code DAILY — and when the big one hits, you'll know exactly how to cash it out.")}
+""")
+
+# ================= BLOG: HOW TO WITHDRAW (SPANISH) =================
+# Spanish edition of how-to-withdraw-on-roobet. Keep the facts in step with the
+# English page: when one changes, change both. Linked pages are English, so links
+# carry "(en inglés)".
+WD_ALTERNATES = [
+    ("en", SITE + "/how-to-withdraw-on-roobet"),
+    ("es", SITE + "/como-retirar-en-roobet"),
+    ("x-default", SITE + "/how-to-withdraw-on-roobet"),
+]
+PAGES["how-to-withdraw-on-roobet.html"]["alternates"] = WD_ALTERNATES
+
+wd_es_faq = [
+    ("¿Cuánto tarda un retiro en Roobet?", "No hay un tiempo de llegada garantizado. Primero comprueba si el retiro tiene un ID de transacción. Una vez emitido, las confirmaciones de la red y la política de acreditación de la billetera que recibe determinan cuándo aparecen los fondos. Si no hay ID de transacción o la cuenta muestra una restricción, contacta con el soporte oficial de Roobet."),
+    ("¿Cuánto hay que apostar para retirar cripto en Roobet?", "El 100% de tu depósito. Según la política AML de Roobet, debes apostar el importe completo de un depósito en cripto antes de poder retirarlo, enviar propinas o usar las rifas instantáneas. Si depositas $200, necesitas $200 en apuestas primero. Solo cuentan las apuestas deportivas ya liquidadas."),
+    ("¿Cuál es el retiro mínimo en Roobet?", "Depende de la moneda. Roobet no publica un mínimo fijo: el mínimo vigente y la comisión de red de cada moneda aparecen en la pestaña Withdraw del Cashier antes de confirmar. Si tu saldo está por debajo, pregunta al soporte oficial qué opciones tienes. No apuestes ni deposites más solo para alcanzar un mínimo de retiro."),
+    ("¿Se puede retirar dinero de Roobet?", "Sí. Roobet paga en cripto a tu propia billetera externa: BTC, ETH, LTC, USDT, USDC, XRP, TRX, DOGE, SUI, SOL y BNB. Copia la dirección de recepción de tu billetera, pégala en la pestaña Withdraw del Cashier, indica el importe y pulsa Withdraw Funds."),
+    ("¿Por qué no puedo retirar de Roobet?", "Normalmente es una de cinco cosas: aún no has apostado el 100% de tu depósito, el depósito no tiene todavía sus confirmaciones, el importe está por debajo del mínimo de esa moneda, la dirección es un contrato inteligente (Roobet no los admite) o tu cuenta tiene abierta una solicitud de verificación o cumplimiento. Revísalas en ese orden antes de contactar con el soporte."),
+    ("¿Roobet te verifica antes de un retiro?", "Puede pedirse verificación. Sigue la solicitud que aparezca en la configuración de tu cuenta. Completar el KYC no garantiza la aprobación del retiro ni elimina los controles de apuesta y cumplimiento, que son independientes."),
+    ("¿Puedo retirar una propina que me enviaron en Roobet?", "Sí, una vez apostada. Según la guía AML de Roobet, una propina recibida debe apostarse al 30% de su valor antes de poder retirarla: una propina de $100 necesita $30 en apuestas."),
+    ("¿Roobet cobra comisiones por retirar?", "Roobet no cobra comisión de retiro, pero toda transacción en blockchain paga una comisión de red. Revisa la comisión que muestra el Cashier para la moneda y red elegidas antes de confirmar. Esta guía trata los retiros en cripto; los métodos fiat pueden tener condiciones distintas."),
+]
+wd_es_faq_html = "".join(f'<details class="rv"><summary>{q}</summary><div class="a">{a}</div></details>' for q, a in wd_es_faq)
+EN = ' <span style="font-weight:400">(en inglés)</span>'
+
+PAGES["como-retirar-en-roobet.html"] = dict(
+    title="Cómo Retirar en Roobet: Tiempos, Mínimos y Reglas (2026)",
+    desc="Cómo retirar dinero de Roobet en 2026: la regla de apostar el 100% del depósito, comisiones de red, confirmaciones, seguimiento del retiro y qué hacer si un retiro no sale.",
+    kw="como retirar en roobet, retirar dinero de roobet, retiro roobet, cuanto tarda un retiro en roobet, retiro minimo roobet, roobet retiros cripto",
+    lang="es",
+    alternates=WD_ALTERNATES,
+    schema=[
+        {"@context": "https://schema.org", "@type": "Article",
+         "headline": "Cómo Retirar en Roobet: Tiempos, Mínimos y Reglas",
+         "datePublished": "2026-12-10", "dateModified": "2026-12-10",
+         "author": {"@type": "Organization", "name": "RoobetHub"},
+         "publisher": {"@type": "Organization", "name": "RoobetHub", "logo": {"@type": "ImageObject", "url": SITE + "/assets/apple-touch-icon.png"}},
+         "image": SITE + "/assets/og-image.png"},
+        {"@context": "https://schema.org", "@type": "FAQPage",
+         "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in wd_es_faq]},
+    ],
+    og_type="article",
+    body=f"""
+<section class="page-hero"><div class="wrap">
+  <p class="breadcrumb rv"><a href="/">Inicio</a> / <a href="/blog">Blog</a> / Cómo retirar en Roobet</p>
+  <span class="eyebrow rv">💸 Guía · 7 min de lectura · Actualizada el 10 de diciembre de 2026</span>
+  <h1 class="rv d1">Cómo <span class="grad">Retirar</span> en Roobet: Tiempos, Mínimos y Reglas</h1>
+  <p class="lead rv d2">Ganaste &mdash; ahora sácalo sin problemas. Las reglas exactas que Roobet aplica antes de un retiro, cuánto tarda cada moneda y qué revisar cuando un retiro no sale. Contrastado con el Centro de Ayuda oficial de Roobet.</p>
+  <p class="rv d2" style="font-size:.9rem;margin-top:10px"><a href="/how-to-withdraw-on-roobet" hreflang="en" lang="en" style="color:var(--gold)">Read this guide in English</a></p>
+</div></section>
+
+<section style="padding-top:10px"><div class="wrap" style="max-width:860px">
+  <h2 class="rv">Cómo retirar de Roobet (respuesta rápida)</h2>
+  <p class="rv" style="color:var(--text);margin:12px 0 30px;font-size:17px">Apuesta el <b>100% de tu depósito</b>, espera las confirmaciones en blockchain del depósito y luego abre <b>Cashier &rarr; Withdraw</b>, elige tu moneda, pega la dirección de recepción de tu propia billetera, indica el importe y pulsa <b>Withdraw Funds</b>. Revisa todas las comisiones antes de confirmar. Esta guía cubre los retiros en criptomonedas; nuestra <a href="/roobet-deposit-withdrawal-limits-fees-times" style="color:var(--gold);font-weight:700">guía de límites, comisiones y tiempos</a>{EN} compara cripto, tarjeta y métodos regionales.</p>
+
+  <h2 class="rv">Requisitos para retirar en Roobet</h2>
+  <div class="cards c3 rv" style="margin:20px 0 14px">
+    <div class="card"><div class="glow"></div><div class="ic">🔁</div><h3>Apuesta el 100% del depósito</h3><p>Regla AML de Roobet: un depósito en cripto o en efectivo debe apostarse por completo antes de retirarlo. Depositas $200, apuestas $200. Solo cuentan las apuestas deportivas liquidadas.</p></div>
+    <div class="card"><div class="glow"></div><div class="ic">⛓️</div><h3>Depósito confirmado</h3><p>Tu depósito necesita 1 confirmación (BTC, LTC, XRP) o 3 (ETH, USDT, USDC) antes de poder retirar o enviar esos fondos como propina.</p></div>
+    <div class="card"><div class="glow"></div><div class="ic">🪪</div><h3>Cuenta en regla</h3><p>El equipo de cumplimiento puede pedir <a href="/how-to-kyc-on-roobet" style="color:var(--gold)">verificación de identidad</a>{EN} en cualquier momento &mdash; atiende cualquier solicitud que aparezca en tu cuenta.</p></div>
+  </div>
+  <p class="rv" style="color:var(--muted);margin:0 0 30px">El desglose completo, incluida la regla del 30% para propinas recibidas, está en nuestra <a href="/roobet-wagering-requirements" style="color:var(--gold);font-weight:700">guía de requisitos de apuesta</a>{EN}. Verifícate pronto con nuestra <a href="/how-to-kyc-on-roobet" style="color:var(--gold);font-weight:700">guía de KYC</a>{EN} o <a href="{KYC}" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700">HowToKYC.com</a> para conocer los documentos necesarios. Verificarte no garantiza un tiempo de procesamiento.</p>
+
+  <h2 class="rv">Retirar, paso a paso</h2>
+  <div style="display:grid;gap:12px;margin:20px 0 30px">
+    <div class="mile rv"><span class="amt">Paso 1</span><p style="flex:1;color:var(--muted)">En tu billetera externa, abre la moneda que quieres recibir y copia su dirección de <b style="color:var(--text)">Recibir / Depósito</b>.</p></div>
+    <div class="mile rv d1"><span class="amt">Paso 2</span><p style="flex:1;color:var(--muted)">En Roobet, abre <b style="color:var(--text)">Cashier &rarr; Withdraw</b> y elige la misma moneda. Litecoin y Solana son rápidas y con comisiones de red bajas; Bitcoin es más lenta y cara.</p></div>
+    <div class="mile rv d2"><span class="amt">Paso 3</span><p style="flex:1;color:var(--muted)"><b style="color:var(--text)">Pega la dirección y revisa la red tres veces.</b> Enviar por la cadena equivocada puede hacer que pierdas los fondos para siempre, y Roobet no procesa retiros a direcciones de contratos inteligentes.</p></div>
+    <div class="mile rv d3"><span class="amt">Paso 4</span><p style="flex:1;color:var(--muted)">Indica el importe (igual o superior al mínimo de esa moneda), revisa la comisión de red y pulsa <b style="color:var(--text)">Withdraw Funds</b>.</p></div>
+  </div>
+
+  <h2 class="rv">¿Cuánto tarda un retiro en Roobet?</h2>
+  <p class="rv" style="color:var(--muted);margin:12px 0 18px">Primero distingue una solicitud pendiente de una transacción ya emitida. Una vez enviada, el tiempo de confirmación de la red y tu billetera de destino determinan cuándo se acreditan los fondos. El Centro de Ayuda de Roobet indica estas confirmaciones antes de que tu billetera reciba los fondos &mdash; algunas billeteras piden más:</p>
+  <div class="rv" style="overflow-x:auto;margin:0 0 14px">
+    <table class="tbl">
+      <thead><tr><th>Moneda</th><th>Confirmaciones</th><th>Velocidad habitual</th></tr></thead>
+      <tbody>
+        <tr><td>Litecoin (LTC), XRP, TRON (TRX), Dogecoin (DOGE)</td><td>1</td><td>Rápida</td></tr>
+        <tr><td>Bitcoin (BTC)</td><td>1</td><td>Más lenta cuando la red está congestionada</td></tr>
+        <tr><td>Ethereum (ETH), Tether (USDT), USDC</td><td>3</td><td>Moderada; el gas varía</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="rv" style="color:var(--muted);margin:0 0 30px">Para seguir un retiro, copia el ID de transacción de tus notificaciones de Roobet o del historial de retiros y pégalo en el explorador de bloques de esa moneda.</p>
+
+  <h2 class="rv">En qué punto está atascado tu retiro</h2>
+  <ul class="rv" style="color:var(--muted);line-height:1.8;padding-left:24px">
+    <li><b>Sin ID de transacción:</b> revisa el historial de retiros y cualquier mensaje en tu cuenta, y luego contacta con el soporte oficial. Un explorador de bloques no puede rastrear una transferencia que aún no se ha emitido.</li>
+    <li><b>Con ID de transacción, esperando confirmaciones:</b> consulta el explorador de la red correcta. No envíes otro retiro solo porque el primero aún no ha llegado.</li>
+    <li><b>Confirmado pero no acreditado:</b> comprueba la dirección y la red de destino, y pregunta a la billetera o exchange que recibe por sus requisitos de confirmación y depósito. Nunca compartas tu frase semilla ni tu clave privada.</li>
+  </ul>
+  <p class="rv" style="color:var(--muted)">Fuentes revisadas el 10 de diciembre de 2026 (en inglés): <a href="https://help.roobet.com/en/articles/7046316-how-to-withdraw-via-cryptocurrency">instrucciones oficiales de retiro en cripto</a>, <a href="https://help.roobet.com/en/articles/4733940-i-have-not-received-my-withdrawal">retiro no recibido</a>, <a href="https://help.roobet.com/en/articles/4797515-does-roobet-charge-withdrawal-fees">comisiones de retiro</a> y <a href="https://help.roobet.com/en/articles/13239839-wagering-requirements">requisitos de apuesta</a>.</p>
+
+  <h2 class="rv">Retiro mínimo y comisiones</h2>
+  <p class="rv" style="color:var(--muted);margin:12px 0 30px">Roobet no publica un retiro mínimo fijo &mdash; varía según la moneda, y el mínimo y la comisión de red vigentes aparecen en la pestaña Withdraw antes de confirmar. Roobet no cobra comisión de retiro, pero cada transacción paga la comisión de la red blockchain. Si tu saldo está por debajo del mínimo, pregunta al soporte oficial por las opciones disponibles. No aumentes tu gasto para desbloquear un retiro.</p>
+
+  <h2 class="rv">Si tu retiro no sale</h2>
+  <div class="cards c3 rv" style="margin:20px 0 30px">
+    <div class="card"><div class="glow"></div><div class="ic">🔁</div><h3>Apuesta pendiente</h3><p>Aún no has apostado el 100% del depósito. Revisa lo que te falta en el Cashier.</p></div>
+    <div class="card"><div class="glow"></div><div class="ic">⏳</div><h3>Depósito sin confirmar</h3><p>El depósito todavía espera sus 1 o 3 confirmaciones en blockchain.</p></div>
+    <div class="card"><div class="glow"></div><div class="ic">📉</div><h3>Por debajo del mínimo</h3><p>Cada moneda tiene su propio mínimo &mdash; pregunta al soporte oficial por las opciones; no deposites ni apuestes más para alcanzarlo.</p></div>
+    <div class="card"><div class="glow"></div><div class="ic">📄</div><h3>Dirección de contrato</h3><p>Roobet no envía a direcciones de contratos inteligentes. Usa una dirección de billetera estándar.</p></div>
+    <div class="card"><div class="glow"></div><div class="ic">🪪</div><h3>Verificación abierta</h3><p>Cumplimiento ha pedido documentos. Completa el <a href="/how-to-kyc-on-roobet" style="color:var(--gold)">KYC</a>{EN} y vuelve a enviar.</p></div>
+    <div class="card"><div class="glow"></div><div class="ic">🌍</div><h3>Región restringida</h3><p>Roobet no opera en todos los países &mdash; consulta la <a href="/roobet-restricted-countries" style="color:var(--gold)">lista de países restringidos</a>{EN}.</p></div>
+  </div>
+  <p class="rv" style="color:var(--muted);margin-bottom:30px">¿Sigues atascado? Contacta con el <a href="https://help.roobet.com/en/" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700">Centro de Ayuda de Roobet</a>, o escribe a nuestro <a href="{TELEGRAM}" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700">equipo VIP en Telegram</a> o en <a href="{DISCORD}" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700">Discord</a> y te orientamos.</p>
+
+  <h2 class="rv" style="margin-bottom:20px">Preguntas frecuentes sobre retiros en Roobet</h2>
+  <div class="faq rv" style="max-width:none">{wd_es_faq_html}</div>
+
+  <p class="rv" style="color:var(--muted);margin-top:30px">El ciclo completo: <a href="/how-to-deposit-on-roobet" style="color:var(--gold);font-weight:700">cómo depositar</a> &rarr; <a href="/how-to-kyc-on-roobet" style="color:var(--gold);font-weight:700">cómo hacer el KYC</a> &rarr; retirar (guías en inglés). Y todo lo que apuestes entre medias cuenta para el <a href="/roobet-rewards-guide" style="color:var(--gold);font-weight:700">paquete completo de recompensas</a>{EN}.</p>
+</div></section>
+
+<section><div class="wrap"><div class="cta-banner rv">
+  <span class="coins" style="top:14%;left:8%">🪙</span><span class="coins" style="bottom:18%;right:10%;animation-delay:-2s">💰</span>
+  <h2>Gánalo y retíralo sin problemas</h2><p class="lead">Únete con el código DAILY &mdash; y cuando llegue el gran premio, sabrás exactamente cómo cobrarlo.</p>
+  <div class="hero-cta" style="justify-content:center">
+    <a class="btn btn-gold btn-lg pulse" href="{DAILY}" rel="nofollow sponsored" target="_blank">Regístrate con el código DAILY {ARR}</a>
+    <a class="btn btn-ghost btn-lg" href="{KYC}" target="_blank" rel="noopener">Cómo hacer el KYC en Roobet</a>
+  </div>
+</div></div></section>
 """)
 
 # ================= BLOG: VIP PROGRAM & RANK SYSTEM =================
@@ -4006,6 +4145,8 @@ for fname, p in PAGES.items():
         schema=p.get("schema"),
         og_type=p.get("og_type", "website"),
         og_image=p.get("og_image"),
+        lang=p.get("lang", "en"),
+        alternates=p.get("alternates"),
     ))
     html = "\n".join(line.rstrip() for line in html.splitlines()) + "\n"
     with open(os.path.join(out, fname), "w", encoding="utf-8", newline="\n") as f:
@@ -4018,7 +4159,8 @@ urls = [SITE + "/"] + [SITE + "/" + f[:-5] for f in PAGES if f != "index.html"]
 lastmods = {
     f"{SITE}/": "2026-11-05",
     f"{SITE}/blog": "2026-12-10",
-    f"{SITE}/how-to-withdraw-on-roobet": "2026-11-25",
+    f"{SITE}/how-to-withdraw-on-roobet": "2026-12-10",
+    f"{SITE}/como-retirar-en-roobet": "2026-12-10",
     f"{SITE}/how-to-kyc-on-roobet": "2026-11-25",
     f"{SITE}/transparency": "2026-11-25",
     f"{SITE}/free-spins": "2026-11-05",
