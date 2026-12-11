@@ -42,8 +42,8 @@ Old domain roobetcasinorewards.com 301s here (Search Console change of address d
   other sites' designs literally. Show a screenshot/preview before calling design work done.
 - Facts must come from official sources (help.roobet.com etc.) — never invent numbers.
 - SEO plan: one meaningful page update per week + one contextual link from owned sites
-  (Slotessentials, HowToKYC.com, BigBassBlast). Next up: restricted-countries page,
-  Spanish withdrawal page, promo-code page, deposit guide ETH section.
+  (Slotessentials, HowToKYC.com, BigBassBlast). Done: restricted-countries,
+  promo-codes-vs-referral-codes. Next up: Spanish withdrawal page, deposit guide ETH section.
 
 ## Open items
 - Month-by-month wager milestone figures (to replace the combined $131,640 ledger row).
