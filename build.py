@@ -264,7 +264,7 @@ def footer():
 ORG = {
     "@type": "Organization", "@id": SITE + "/#org",
     "name": "RoobetHub", "url": SITE + "/",
-    "logo": {"@type": "ImageObject", "url": SITE + "/assets/apple-touch-icon.png"},
+    "logo": {"@type": "ImageObject", "url": SITE + "/assets/rh-logo-512.png"},
     "description": "An independent Roobet rewards guide and player-rewards hub operated by the DailyGambling team.",
     "publishingPrinciples": SITE + "/editorial-policy",
     "sameAs": [KICK, YOUTUBE, DISCORD, TELEGRAM, "https://slotessentials.com"],
@@ -357,7 +357,8 @@ def shell(fname, title, desc, kw, body, schema=None, og_type="website", og_image
 
     graph = [
         {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/",
-         "name": "RoobetHub", "publisher": {"@id": SITE + "/#org"}, "inLanguage": "en"},
+         "name": "RoobetHub", "alternateName": ["Roobet Hub", "roobethub.com"],
+         "publisher": {"@id": SITE + "/#org"}, "inLanguage": "en"},
         dict(ORG),
         dict(EDITORIAL_TEAM),
     ]
@@ -478,9 +479,11 @@ def shell(fname, title, desc, kw, body, schema=None, og_type="website", og_image
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{image_url}">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/assets/favicon.ico" sizes="32x32">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/rh-icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/rh-icon-96.png" sizes="96x96" type="image/png">
+<link rel="icon" href="/assets/rh-icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/assets/rh-apple-touch-180.png">
 <meta name="theme-color" content="#0d0919">
 <link rel="stylesheet" href="/css/style.css">
 {schema_tag}
@@ -918,6 +921,8 @@ faq_items = [
      "Instant Rakeback is a percentage of your wagered amount, claimable every 30 minutes — and it never expires. Part is added instantly to your balance and part goes to your vault, which unlocks 3 claims per day. Rakeboosts of up to +20% multiply it further."),
     ("How do I get free Max Win Merch?",
      "Hit a max win on any Pragmatic Play, Hacksaw or Nolimit City slot while playing under code ELITE or DAILY and we'll ship you an exclusive Max Win shirt for that game — free. There are " + str(MERCH_LIVE) + " exclusive designs live now, with more on the way."),
+    ("Is Roobet available in my country?",
+     "Roobet is not available to residents of its restricted regions, which include the United States, the United Kingdom, Australia and the Netherlands. Our Roobet restricted countries guide lists every region from Roobet's official Help Center. Never use a VPN or false details to get around a restriction."),
     ("Can I transfer my VIP status to Roobet?",
      "Yes. If you hold VIP status at any other casino, you can transfer it directly to Roobet when you join under code ELITE or DAILY — keeping your level, rakeback rate and bonuses without starting over."),
 ] + ([("How does the Community Raffle work?",
@@ -2773,7 +2778,7 @@ PAGES["how-to-deposit-on-roobet.html"] = dict(
          "headline": "How to Deposit on Roobet — Step-by-Step Guide",
          "datePublished": "2026-07-21", "dateModified": "2026-12-10",
          "author": {"@type": "Organization", "name": "RoobetHub"},
-         "publisher": {"@type": "Organization", "name": "RoobetHub", "logo": {"@type": "ImageObject", "url": SITE + "/assets/apple-touch-icon.png"}},
+         "publisher": {"@type": "Organization", "name": "RoobetHub", "logo": {"@type": "ImageObject", "url": SITE + "/assets/rh-logo-512.png"}},
          "image": SITE + "/assets/og-image.png"},
         {"@context": "https://schema.org", "@type": "FAQPage",
          "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in deposit_faq]},
@@ -2856,7 +2861,7 @@ PAGES["how-to-kyc-on-roobet.html"] = dict(
          "headline": "Does Roobet Require ID? Roobet KYC & Verification Guide",
          "datePublished": "2026-07-21", "dateModified": "2026-11-25",
          "author": {"@type": "Organization", "name": "RoobetHub"},
-         "publisher": {"@type": "Organization", "name": "RoobetHub", "logo": {"@type": "ImageObject", "url": SITE + "/assets/apple-touch-icon.png"}},
+         "publisher": {"@type": "Organization", "name": "RoobetHub", "logo": {"@type": "ImageObject", "url": SITE + "/assets/rh-logo-512.png"}},
          "image": SITE + "/assets/og-image.png"},
         {"@context": "https://schema.org", "@type": "FAQPage",
          "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in kyc_faq]},
@@ -2935,7 +2940,7 @@ PAGES["roobet-rewards-guide.html"] = dict(
          "headline": "Roobet Rewards: The Complete 2026 Guide",
          "datePublished": "2026-08-07", "dateModified": "2026-11-12",
          "author": {"@type": "Organization", "name": "RoobetHub"},
-         "publisher": {"@type": "Organization", "name": "RoobetHub", "logo": {"@type": "ImageObject", "url": SITE + "/assets/apple-touch-icon.png"}},
+         "publisher": {"@type": "Organization", "name": "RoobetHub", "logo": {"@type": "ImageObject", "url": SITE + "/assets/rh-logo-512.png"}},
          "image": SITE + "/assets/og-image.png"},
         {"@context": "https://schema.org", "@type": "FAQPage",
          "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in rw_faq]},
@@ -3019,7 +3024,7 @@ PAGES["best-roobet-slots.html"] = dict(
          "headline": "Best Roobet Slots in 2026 — Top Picks",
          "datePublished": "2026-08-07", "dateModified": "2026-08-07",
          "author": {"@type": "Organization", "name": "RoobetHub"},
-         "publisher": {"@type": "Organization", "name": "RoobetHub", "logo": {"@type": "ImageObject", "url": SITE + "/assets/apple-touch-icon.png"}},
+         "publisher": {"@type": "Organization", "name": "RoobetHub", "logo": {"@type": "ImageObject", "url": SITE + "/assets/rh-logo-512.png"}},
          "image": SITE + "/assets/og-image.png"},
         {"@context": "https://schema.org", "@type": "FAQPage",
          "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in sl_faq]},
@@ -3076,7 +3081,7 @@ PAGES["how-to-withdraw-on-roobet.html"] = dict(
          "headline": "Roobet Withdrawal Guide: Times, Minimums & Rules",
          "datePublished": "2026-08-07", "dateModified": "2026-11-25",
          "author": {"@type": "Organization", "name": "RoobetHub"},
-         "publisher": {"@type": "Organization", "name": "RoobetHub", "logo": {"@type": "ImageObject", "url": SITE + "/assets/apple-touch-icon.png"}},
+         "publisher": {"@type": "Organization", "name": "RoobetHub", "logo": {"@type": "ImageObject", "url": SITE + "/assets/rh-logo-512.png"}},
          "image": SITE + "/assets/og-image.png"},
         {"@context": "https://schema.org", "@type": "FAQPage",
          "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in wd_faq]},
@@ -3191,7 +3196,7 @@ PAGES["como-retirar-en-roobet.html"] = dict(
          "headline": "Cómo Retirar en Roobet: Tiempos, Mínimos y Reglas",
          "datePublished": "2026-12-10", "dateModified": "2026-12-10",
          "author": {"@type": "Organization", "name": "RoobetHub"},
-         "publisher": {"@type": "Organization", "name": "RoobetHub", "logo": {"@type": "ImageObject", "url": SITE + "/assets/apple-touch-icon.png"}},
+         "publisher": {"@type": "Organization", "name": "RoobetHub", "logo": {"@type": "ImageObject", "url": SITE + "/assets/rh-logo-512.png"}},
          "image": SITE + "/assets/og-image.png"},
         {"@context": "https://schema.org", "@type": "FAQPage",
          "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in wd_es_faq]},
@@ -3570,9 +3575,10 @@ PAGES["how-to-enable-roobet-2fa.html"] = dict(
 
 # ================= BLOG: RESTRICTED COUNTRIES =================
 regions_faq = [
+    ("In which countries is Roobet legal?", "Roobet does not publish a list of countries where it is legal. It publishes a list of restricted regions whose residents may not access the website or register an account: Aruba, Australia, Bonaire, Cuba, Curaçao, Cyprus, Gibraltar, Haiti, Iran, Iraq, Malta, Myanmar, the Netherlands, Nicaragua, North Korea, Saba, Saint Maarten, Saint Martin, South Sudan, Statia, Syria, the United States, the United Kingdom, Yemen and Zimbabwe. A country missing from that list does not make online gambling legal there; the law where you live decides that."),
     ("Can residents of the United States use Roobet?", "Roobet's restricted-regions article reviewed on 25 November 2026 lists the United States among jurisdictions whose residents may not access the website or register an account."),
     ("Why can an available Roobet account still be missing a game?", "Third-party game providers apply their own regional restrictions. A provider or individual game may be unavailable even where the Roobet account itself is permitted."),
-    ("Can I use a VPN to bypass a Roobet restriction?", "No. Do not disguise your location or submit false information to bypass account or provider restrictions. Check the official policies and applicable local law."),
+    ("Can I use a VPN to use Roobet?", "No. Do not use a VPN, a false address or someone else's details to get around a Roobet regional restriction. It breaks platform rules, causes KYC mismatches at verification and puts any deposited funds at risk. If you are in a restricted region, do not register."),
     ("Where should I verify current regional availability?", "Check Roobet's current Restricted Regions and Regional Restrictions by Game Provider Help Center articles, the Terms of Service and the availability shown in your authenticated account."),
 ]
 PAGES["roobet-restricted-countries.html"] = dict(
@@ -3582,7 +3588,7 @@ PAGES["roobet-restricted-countries.html"] = dict(
     og_image="/assets/roobet-restricted-countries.webp",
     og_type="article",
     schema=[
-        {"@context":"https://schema.org","@type":"Article","headline":"Roobet Restricted Countries and Game Provider Rules","description":"A current guide to Roobet account restrictions and separate third-party game-provider rules.","image":SITE + "/assets/roobet-restricted-countries.webp","datePublished":"2026-10-07","dateModified":"2026-11-25","author":{"@type":"Organization","name":"RoobetHub Editorial Team"},"publisher":{"@type":"Organization","name":"RoobetHub","url":SITE + "/"}},
+        {"@context":"https://schema.org","@type":"Article","headline":"Roobet Restricted Countries and Game Provider Rules","description":"A current guide to Roobet account restrictions and separate third-party game-provider rules.","image":SITE + "/assets/roobet-restricted-countries.webp","datePublished":"2026-10-07","dateModified":"2026-12-10","author":{"@type":"Organization","name":"RoobetHub Editorial Team"},"publisher":{"@type":"Organization","name":"RoobetHub","url":SITE + "/"}},
         {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in regions_faq]},
     ],
     body=f"""
@@ -4157,7 +4163,7 @@ for fname, p in PAGES.items():
 urls = [SITE + "/"] + [SITE + "/" + f[:-5] for f in PAGES if f != "index.html"]
 # bump a page's date ONLY when its content really changed
 lastmods = {
-    f"{SITE}/": "2026-11-05",
+    f"{SITE}/": "2026-12-10",
     f"{SITE}/blog": "2026-12-10",
     f"{SITE}/how-to-withdraw-on-roobet": "2026-12-10",
     f"{SITE}/como-retirar-en-roobet": "2026-12-10",
@@ -4169,7 +4175,7 @@ lastmods = {
     f"{SITE}/exclusive-promotions": "2026-12-01",
     f"{SITE}/roobet-wagering-requirements": "2026-10-07",
     f"{SITE}/how-to-enable-roobet-2fa": "2026-10-07",
-    f"{SITE}/roobet-restricted-countries": "2026-11-25",
+    f"{SITE}/roobet-restricted-countries": "2026-12-10",
     f"{SITE}/leaderboard": "2026-11-12",
     f"{SITE}/roobet-rewards": "2026-11-29",
     f"{SITE}/roobet-rewards-guide": "2026-11-29",
@@ -4202,7 +4208,14 @@ open(os.path.join(out, "vercel.json"), "w", newline="\n").write(json.dumps({
     "headers": [{"source": "/assets/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=31536000, immutable"}]}]
 }, indent=2))
 
-open(os.path.join(out, "assets", "favicon.svg"), "w", newline="\n").write(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="none" stroke="#ffc700" stroke-width="4" stroke-dasharray="9 5"/><circle cx="24" cy="24" r="14" fill="#ffc700"/><text x="24" y="30" text-anchor="middle" font-family="Arial" font-weight="800" font-size="17" fill="#1a1230">R</text></svg>')
+# RoobetHub mark: navy disc, "RH" monogram (R gold, H white) like the ROOBET/HUB wordmark.
+# The PNG sizes and /favicon.ico are drawn from the same geometry (see git history).
+open(os.path.join(out, "assets", "rh-icon.svg"), "w", newline="\n").write(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">'
+    '<circle cx="24" cy="24" r="24" fill="#11183a"/>'
+    '<path fill="#ffc700" fill-rule="evenodd" d="M7.5 13H18A6 6 0 0 1 18 25H12.5V35H7.5Z'
+    'M12.5 17.5V20.5H18A1.5 1.5 0 0 0 18 17.5Z"/>'
+    '<path fill="#ffc700" d="M14.5 24.6L19.6 23.4L24.6 35H19.2Z"/>'
+    '<path fill="#fff" d="M27 13H32V21.75H35.5V13H40.5V35H35.5V26.25H32V35H27Z"/></svg>')
 
 print("done:", len(PAGES), "pages + sitemap + robots + vercel.json + favicon")
