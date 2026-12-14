@@ -2269,6 +2269,7 @@ PAGES["contact.html"] = dict(
 
 # ================= BLOG =================
 BLOG_POSTS = [
+    ("roobet-account-security-checklist", "Roobet Account Security Checklist: 2FA, KYC & Withdrawals", "A practical security checklist for protecting login access, preparing for verification and confirming wallet details before a Roobet withdrawal.", "2026-12-14", "9 min read", "🛡️"),
     ("roobet-rewards-not-showing", "Roobet Rewards Not Showing? Rakeback & Vault Checks", "A practical troubleshooting guide for missing Instant Rakeback, Vault claims, daily or weekly bonuses and separate code DAILY community rewards.", "2026-12-10", "8 min read", "🔎"),
     ("roobet-vault-instant-rakeback-guide", "Roobet Vault & Instant Rakeback Explained", "How Roobet's Instant Rakeback, Vault claims, daily, weekly and monthly rewards fit together — including claim windows, expiry rules and rakeboosts.", "2026-12-07", "9 min read", "🔓"),
     ("roobet-deposit-withdrawal-limits-fees-times", "Roobet Deposit & Withdrawal Limits, Fees and Times", "A source-checked guide to Roobet cashier limits, crypto network fees, deposit confirmations, wagering requirements and realistic withdrawal timing.", "2026-12-07", "10 min read", "↔️"),
@@ -2315,6 +2316,81 @@ PAGES["blog.html"] = dict(
   </div>
 </div></section>
 {cta_banner("While You're Here","The $100K monthly rewards package is live right now — join with code DAILY and start claiming.")}
+""")
+
+# ================= BLOG: ACCOUNT SECURITY CHECKLIST =================
+security_faq = [
+    ("Should I enable 2FA before depositing on Roobet?", "Yes. Enabling two-factor authentication before funding the account reduces the risk that a stolen password alone can be used to access it."),
+    ("Does enabling Roobet 2FA complete KYC?", "No. Two-factor authentication protects login access. KYC is a separate identity-verification process and may require documents or information through Roobet's official secure flow."),
+    ("Should I share a Roobet recovery key with support?", "No. Never send a password, current authenticator code, recovery key or wallet seed phrase to an affiliate, streamer, moderator or unsolicited support account."),
+    ("What should I check before a crypto withdrawal?", "Confirm the asset, blockchain network and full destination address. A valid address on the wrong network can still result in funds being lost."),
+    ("Can RoobetHub access or secure my Roobet account?", "No. RoobetHub cannot see passwords, balances, verification documents or security settings. Account-specific security and KYC issues must go through Roobet's official authenticated support."),
+]
+security_faq_html = "".join(f'<details class="rv"><summary>{q}</summary><div class="a">{a}</div></details>' for q, a in security_faq)
+
+PAGES["roobet-account-security-checklist.html"] = dict(
+    title="Roobet Account Security Checklist: 2FA, KYC & Withdrawals",
+    desc="Secure a Roobet account with this practical checklist for 2FA, recovery keys, KYC documents, wallet networks, withdrawals and support scams.",
+    kw="roobet account security, roobet security checklist, roobet 2fa, roobet kyc safety, secure roobet withdrawal",
+    schema=[
+        {"@context": "https://schema.org", "@type": "Article",
+         "headline": "Roobet Account Security Checklist: 2FA, KYC and Withdrawals",
+         "description": "A practical checklist for protecting Roobet login access, identity verification and crypto withdrawal details.",
+         "datePublished": "2026-12-14", "dateModified": "2026-12-14",
+         "image": SITE + "/assets/og-image.png",
+         "author": {"@type": "Organization", "name": "RoobetHub Editorial Team"},
+         "publisher": {"@type": "Organization", "name": "RoobetHub", "url": SITE + "/"}},
+        {"@context": "https://schema.org", "@type": "FAQPage",
+         "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in security_faq]},
+    ],
+    og_type="article",
+    body=f"""
+<section class="page-hero"><div class="wrap">
+  <p class="breadcrumb rv"><a href="/">Home</a> / <a href="/blog">Blog</a> / Account Security</p>
+  <span class="eyebrow rv">🛡️ Security Guide · Published 14 December 2026</span>
+  <h1 class="rv d1">Roobet Account <span class="grad">Security Checklist</span></h1>
+  <p class="lead rv d2">Good account security is not one switch. It is a chain: secure the email, enable 2FA, keep recovery details private, prepare for KYC and verify every wallet field before a withdrawal.</p>
+</div></section>
+
+<section style="padding-top:10px"><article class="wrap" style="max-width:900px">
+  <div class="card rv" style="border-color:rgba(255,199,0,.35)"><h2 style="font-size:1.25rem;margin-bottom:10px">The five-minute version</h2><p>Use a unique password, enable authenticator-based 2FA, save the recovery key somewhere private, complete verification only through Roobet's official secure flow and compare the crypto network as carefully as the destination address. RoobetHub never needs your password, 2FA code, identity documents or wallet seed phrase.</p></div>
+
+  <h2 class="rv" style="margin-top:48px">1. Secure the Email Account First</h2>
+  <p class="rv" style="color:var(--muted)">The email connected to a casino account can be used for login alerts and recovery. A strong casino password does not help if the email inbox is already compromised. Give the email its own unique password and enable the email provider's two-factor authentication before changing anything on Roobet.</p>
+  <ul class="rv" style="color:var(--muted);line-height:1.9;padding-left:24px"><li>Do not reuse a password from another casino, forum or streaming account.</li><li>Review active email sessions and remove devices you do not recognize.</li><li>Keep recovery email and phone details current.</li><li>Do not approve an unexpected password-reset message.</li></ul>
+
+  <h2 class="rv" style="margin-top:48px">2. Enable Roobet Two-Factor Authentication</h2>
+  <p class="rv" style="color:var(--muted)">Authenticator-based 2FA adds a rotating code after the password. Open the security settings through the official Roobet domain, scan the QR code with a compatible authenticator and save the recovery key before confirming setup.</p>
+  <p class="rv" style="color:var(--muted)">The recovery key can be as sensitive as the password because it may help remove or restore 2FA. Do not leave it in a public screenshot, chat log or unencrypted notes file. Our <a href="/how-to-enable-roobet-2fa" style="color:var(--gold);font-weight:700">Roobet 2FA guide</a> walks through the official setup and common clock-sync errors.</p>
+
+  <h2 class="rv" style="margin-top:48px">3. Treat KYC as a Separate Security Process</h2>
+  <p class="rv" style="color:var(--muted)">2FA proves that a login has the current authenticator code; it does not verify identity. KYC can separately require personal information and documents. Follow the request shown inside the authenticated Roobet account and upload documents only through the official secure flow.</p>
+  <p class="rv" style="color:var(--muted)">Make sure the legal name, birth date and address are accurate and consistent. Do not edit a document, borrow another person's identity or open a duplicate account to avoid verification. Those steps create larger compliance and withdrawal problems.</p>
+  <p class="rv" style="color:var(--muted)">Use the <a href="/how-to-kyc-on-roobet" style="color:var(--gold);font-weight:700">Roobet KYC guide</a> to prepare readable files without sending them to an affiliate or community moderator.</p>
+
+  <h2 class="rv" style="margin-top:48px">4. Verify the Asset, Network and Address</h2>
+  <p class="rv" style="color:var(--muted)">A crypto withdrawal has at least three separate fields: the asset, the blockchain network and the destination address. Checking only the first and last few address characters is not enough if the selected network is wrong.</p>
+  <ol class="rv" style="color:var(--muted);line-height:1.9;padding-left:24px"><li>Select the intended asset in the Roobet cashier.</li><li>Confirm the receiving wallet supports the exact blockchain network.</li><li>Copy the address from the receiving wallet instead of typing it.</li><li>Compare the entire address after pasting.</li><li>Review the network fee and minimum displayed before confirming.</li><li>Use a small test transfer first when the destination or network is unfamiliar.</li></ol>
+  <p class="rv" style="color:var(--muted)">Read the <a href="/roobet-deposit-withdrawal-limits-fees-times" style="color:var(--gold);font-weight:700">deposit and withdrawal guide</a> for confirmations, network fees and account requirements.</p>
+
+  <h2 class="rv" style="margin-top:48px">5. Recognize Fake Support and Reward Messages</h2>
+  <p class="rv" style="color:var(--muted)">A message that creates urgency—“verify in ten minutes,” “send the recovery key,” “connect a wallet to release a bonus”—should be treated as hostile until proven otherwise. Open Roobet directly rather than following the message link.</p>
+  <div class="cards c2 rv"><div class="card"><div class="ic">✅</div><h3>Safe checks</h3><p>Use the official domain, authenticated support and the status inside your own account. Confirm community claims through the page that operates the program.</p></div><div class="card" style="border-color:rgba(255,90,90,.28)"><div class="ic">⛔</div><h3>Never share</h3><p>Your password, current 2FA code, recovery key, wallet seed phrase or identity documents in Telegram, Discord, email replies or direct messages.</p></div></div>
+
+  <h2 class="rv" style="margin-top:48px">6. Separate Roobet Support From RoobetHub Help</h2>
+  <p class="rv" style="color:var(--muted)">Roobet controls accounts, KYC, balances, cashier activity and platform rewards. RoobetHub operates separate community pages and cannot change an account setting or approve a withdrawal. Contact the team shown on the exact program page for a leaderboard, milestone or merch claim; use official Roobet support for account access or verification.</p>
+
+  <h2 class="rv" style="margin-top:48px">7. Review Security After Any Warning Sign</h2>
+  <p class="rv" style="color:var(--muted)">Change credentials and contact official support if a login alert is unfamiliar, an authenticator entry disappears, an address changes after pasting or a withdrawal appears that you did not initiate. Do not wait for a second suspicious event.</p>
+  <ul class="rv" style="color:var(--muted);line-height:1.9;padding-left:24px"><li>Secure the connected email first.</li><li>Change the Roobet password from a trusted device.</li><li>Review active sessions and security settings.</li><li>Preserve transaction IDs and non-sensitive screenshots.</li><li>Contact official authenticated support.</li></ul>
+
+  <h2 class="rv" style="margin-top:48px">Official References and Review Date</h2>
+  <p class="rv" style="color:var(--muted)">Reviewed 14 December 2026 against Roobet's official <a href="https://help.roobet.com/en/articles/5017812-2fa-guide" target="_blank" rel="noopener noreferrer" style="color:var(--gold)">2FA Guide</a> and Help Center. Security screens and verification requirements can change; the authenticated account and official support control account-specific instructions.</p>
+
+  <h2 class="rv" style="margin-top:48px">Roobet Account Security FAQ</h2>
+  <div class="faq rv" style="max-width:none">{security_faq_html}</div>
+</article></section>
+{cta_banner("Secure the Account Before the Rewards","Protect the login, verify every cashier field and use the correct support channel before handling rewards or withdrawals.")}
 """)
 
 # ================= BLOG: VAULT & INSTANT RAKEBACK =================
@@ -4164,7 +4240,8 @@ urls = [SITE + "/"] + [SITE + "/" + f[:-5] for f in PAGES if f != "index.html"]
 # bump a page's date ONLY when its content really changed
 lastmods = {
     f"{SITE}/": "2026-12-10",
-    f"{SITE}/blog": "2026-12-10",
+    f"{SITE}/blog": "2026-12-14",
+    f"{SITE}/roobet-account-security-checklist": "2026-12-14",
     f"{SITE}/how-to-withdraw-on-roobet": "2026-12-10",
     f"{SITE}/como-retirar-en-roobet": "2026-12-10",
     f"{SITE}/how-to-kyc-on-roobet": "2026-11-25",
