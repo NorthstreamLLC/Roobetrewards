@@ -2269,6 +2269,7 @@ PAGES["contact.html"] = dict(
 
 # ================= BLOG =================
 BLOG_POSTS = [
+    ("roobet-chat-requirements", "Roobet Chat Requirements: Why Chat Is Locked", "Roobet's public on-site chat and Live Support are different. Learn the current 2FA and wagering requirements, plus the correct route for account help.", "2026-12-14", "6 min read", "💬"),
     ("roobet-account-security-checklist", "Roobet Account Security Checklist: 2FA, KYC & Withdrawals", "A practical security checklist for protecting login access, preparing for verification and confirming wallet details before a Roobet withdrawal.", "2026-12-14", "9 min read", "🛡️"),
     ("roobet-rewards-not-showing", "Roobet Rewards Not Showing? Rakeback & Vault Checks", "A practical troubleshooting guide for missing Instant Rakeback, Vault claims, daily or weekly bonuses and separate code DAILY community rewards.", "2026-12-10", "8 min read", "🔎"),
     ("roobet-vault-instant-rakeback-guide", "Roobet Vault & Instant Rakeback Explained", "How Roobet's Instant Rakeback, Vault claims, daily, weekly and monthly rewards fit together — including claim windows, expiry rules and rakeboosts.", "2026-12-07", "9 min read", "🔓"),
@@ -2391,6 +2392,75 @@ PAGES["roobet-account-security-checklist.html"] = dict(
   <div class="faq rv" style="max-width:none">{security_faq_html}</div>
 </article></section>
 {cta_banner("Secure the Account Before the Rewards","Protect the login, verify every cashier field and use the correct support channel before handling rewards or withdrawals.")}
+""")
+
+# ================= BLOG: CHAT REQUIREMENTS =================
+chat_faq = [
+    ("Why can I not type in Roobet chat?", "Roobet's current Help Center says the public on-site chat requires two-factor authentication and at least $500 in total wagering. Check the authenticated account because requirements can change."),
+    ("Do I need to wager $500 to contact Roobet Live Support?", "Roobet documents Live Support separately from the public on-site chat. Use the Live Support option in the authenticated account for account help; do not wager simply to unlock community chat."),
+    ("Does completing KYC unlock Roobet chat?", "KYC and chat access are separate. The current public-chat article specifically lists 2FA and the wagering threshold."),
+    ("Can RoobetHub unlock my chat?", "No. RoobetHub cannot change Roobet account permissions, chat access, verification or security settings."),
+]
+chat_faq_html = "".join(f'<details class="rv"><summary>{q}</summary><div class="a">{a}</div></details>' for q, a in chat_faq)
+
+PAGES["roobet-chat-requirements.html"] = dict(
+    title="Roobet Chat Requirements: Why Chat Is Locked",
+    desc="Roobet chat locked? Learn the current 2FA and wagering requirements for public chat, how Live Support differs, and what to check without risking account security.",
+    kw="roobet chat requirements, roobet chat locked, how to unlock roobet chat, roobet live support, roobet chat 2fa",
+    schema=[
+        {"@context": "https://schema.org", "@type": "Article",
+         "headline": "Roobet Chat Requirements: Why Chat Is Locked",
+         "description": "A source-checked guide to Roobet public chat requirements and the separate Live Support route.",
+         "datePublished": "2026-12-14", "dateModified": "2026-12-14",
+         "image": SITE + "/assets/og-image.png",
+         "author": {"@type": "Organization", "name": "RoobetHub Editorial Team"},
+         "publisher": {"@type": "Organization", "name": "RoobetHub", "url": SITE + "/"}},
+        {"@context": "https://schema.org", "@type": "FAQPage",
+         "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in chat_faq]},
+    ],
+    og_type="article",
+    body=f"""
+<section class="page-hero"><div class="wrap">
+  <p class="breadcrumb rv"><a href="/">Home</a> / <a href="/blog">Blog</a> / Chat Requirements</p>
+  <span class="eyebrow rv">💬 Account Guide · Published 14 December 2026</span>
+  <h1 class="rv d1">Roobet Chat <span class="grad">Requirements</span></h1>
+  <p class="lead rv d2">A locked public chat does not mean Live Support is unavailable. Roobet documents the community chat and account-support channel separately, and they serve different purposes.</p>
+</div></section>
+
+<section style="padding-top:10px"><article class="wrap" style="max-width:900px">
+  <div class="card rv" style="border-color:rgba(255,199,0,.35)"><h2 style="font-size:1.25rem;margin-bottom:10px">The short answer</h2><p>Roobet's current Help Center says sending messages in the public on-site chat requires two-factor authentication and at least $500 in total wagering. Those are chat-access rules, not a reason to wager. If you need help with an account, use Roobet's separate Live Support route.</p></div>
+
+  <h2 class="rv" style="margin-top:48px">Public Chat and Live Support Are Not the Same</h2>
+  <p class="rv" style="color:var(--muted)">The public on-site chat is a community feature. Live Support is the account-help channel. A public-chat lock should not be treated as a support lock, and community chat should never be used to publish verification documents, wallet details or account credentials.</p>
+  <div class="cards c2 rv"><div class="card"><div class="ic">💬</div><h3>Public on-site chat</h3><p>Community conversation. Roobet's current article lists 2FA and $500 in total wagering as requirements to send messages.</p></div><div class="card"><div class="ic">🛟</div><h3>Live Support</h3><p>Account assistance reached through the authenticated Live Support option. Use this route for security, KYC, cashier or access questions.</p></div></div>
+
+  <h2 class="rv" style="margin-top:48px">Requirement 1: Enable Two-Factor Authentication</h2>
+  <p class="rv" style="color:var(--muted)">Roobet's official 2FA guide describes authenticator-based codes that refresh every 30 seconds. Enabling 2FA protects the account and is one of the current requirements for posting in public chat.</p>
+  <ol class="rv" style="color:var(--muted);line-height:1.9;padding-left:24px"><li>Open security settings through the official Roobet account.</li><li>Use a compatible authenticator app to scan the QR code or enter the setup key.</li><li>Save the recovery key somewhere private.</li><li>Enter the current authenticator code to complete setup.</li></ol>
+  <p class="rv" style="color:var(--muted)">Never send a current authenticator code or recovery key to somebody in public chat, Telegram, Discord or a direct message. Read our full <a href="/how-to-enable-roobet-2fa" style="color:var(--gold);font-weight:700">Roobet 2FA guide</a> before changing the setting.</p>
+
+  <h2 class="rv" style="margin-top:48px">Requirement 2: The Current Wager Threshold</h2>
+  <p class="rv" style="color:var(--muted)">Roobet's Chat Requirements article currently says an account must have wagered at least $500 in total before it can send messages in the public chat.</p>
+  <div class="card rv" style="border-color:rgba(255,90,90,.28)"><h3 style="margin-bottom:8px">Do not wager to obtain support</h3><p>The chat threshold does not improve account eligibility, KYC, withdrawals or support priority. If the only goal is help with an account, go to Live Support. Never increase spending simply to unlock a community feature.</p></div>
+
+  <h2 class="rv" style="margin-top:48px">How to Contact Roobet Live Support</h2>
+  <p class="rv" style="color:var(--muted)">Roobet's current support article instructs signed-in users to open the menu beside the account name, choose Live Support and select “Send us a Message.” The article describes Live Support as available 24/7.</p>
+  <p class="rv" style="color:var(--muted)">Open the official site yourself rather than using a support link from an unsolicited message. RoobetHub cannot see account balances, change chat access, approve KYC or escalate a withdrawal.</p>
+
+  <h2 class="rv" style="margin-top:48px">What to Check If Chat Still Looks Locked</h2>
+  <ul class="rv" style="color:var(--muted);line-height:1.9;padding-left:24px"><li>Confirm 2FA is enabled in the authenticated security page.</li><li>Refresh the session after completing 2FA.</li><li>Check the current public-chat article for changed requirements.</li><li>Do not assume deposited funds equal the listed wager total.</li><li>Use Live Support if the account appears to meet the current requirements but access does not update.</li></ul>
+
+  <h2 class="rv" style="margin-top:48px">What Public Chat Cannot Do</h2>
+  <p class="rv" style="color:var(--muted)">Public-chat users and community moderators cannot safely review identity documents, recovery keys or private account records. Do not post transaction IDs, wallet addresses linked to your identity, email addresses, passwords or screenshots containing KYC details.</p>
+  <p class="rv" style="color:var(--muted)">For verification, use the <a href="/how-to-kyc-on-roobet" style="color:var(--gold);font-weight:700">Roobet KYC guide</a>. For login and withdrawal safety, follow the <a href="/roobet-account-security-checklist" style="color:var(--gold);font-weight:700">account-security checklist</a>.</p>
+
+  <h2 class="rv" style="margin-top:48px">Official Sources and Review Date</h2>
+  <p class="rv" style="color:var(--muted)">Reviewed 14 December 2026 against Roobet's official <a href="https://help.roobet.com/en/articles/6840930-chat-requirements" target="_blank" rel="noopener noreferrer" style="color:var(--gold)">Chat Requirements</a>, <a href="https://help.roobet.com/en/articles/5017812-2fa-guide" target="_blank" rel="noopener noreferrer" style="color:var(--gold)">2FA Guide</a> and <a href="https://help.roobet.com/en/articles/12355685-how-to-contact-an-agent-via-live-support" target="_blank" rel="noopener noreferrer" style="color:var(--gold)">Live Support guide</a>. Requirements can change; the current Help Center and authenticated account control.</p>
+
+  <h2 class="rv" style="margin-top:48px">Roobet Chat FAQ</h2>
+  <div class="faq rv" style="max-width:none">{chat_faq_html}</div>
+</article></section>
+{cta_banner("Need Account Help?","Use Roobet's authenticated Live Support for account-specific questions. Community chat is not a replacement for support.")}
 """)
 
 # ================= BLOG: VAULT & INSTANT RAKEBACK =================
@@ -4242,6 +4312,7 @@ lastmods = {
     f"{SITE}/": "2026-12-10",
     f"{SITE}/blog": "2026-12-14",
     f"{SITE}/roobet-account-security-checklist": "2026-12-14",
+    f"{SITE}/roobet-chat-requirements": "2026-12-14",
     f"{SITE}/how-to-withdraw-on-roobet": "2026-12-10",
     f"{SITE}/como-retirar-en-roobet": "2026-12-10",
     f"{SITE}/how-to-kyc-on-roobet": "2026-11-25",
