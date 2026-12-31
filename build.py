@@ -3713,31 +3713,34 @@ PAGES["how-to-enable-roobet-2fa.html"] = dict(
 # ================= BLOG: RESTRICTED COUNTRIES =================
 regions_faq = [
     ("In which countries is Roobet legal?", "Roobet does not publish a list of countries where it is legal. It publishes a list of restricted regions whose residents may not access the website or register an account: Aruba, Australia, Bonaire, Cuba, Curaçao, Cyprus, Gibraltar, Haiti, Iran, Iraq, Malta, Myanmar, the Netherlands, Nicaragua, North Korea, Saba, Saint Maarten, Saint Martin, South Sudan, Statia, Syria, the United States, the United Kingdom, Yemen and Zimbabwe. A country missing from that list does not make online gambling legal there; the law where you live decides that."),
-    ("Can residents of the United States use Roobet?", "Roobet's restricted-regions article reviewed on 25 November 2026 lists the United States among jurisdictions whose residents may not access the website or register an account."),
+    ("Can you play Roobet in the US?", "No. The United States is on Roobet's list of Restricted Territories, and its Terms and Conditions say residents of those territories may not access the website or register an account. The restriction covers the whole country: no US state is an exception."),
+    ("Is Roobet available in Canada?", "Canada is not on Roobet's restricted list. Roobet's terms separately say you must not access the website from a jurisdiction that prohibits gambling, so check the rules in your province before registering."),
+    ("Who runs Roobet and where is it licensed?", "Roobet.com is operated by Raw Entertainment B.V., a company incorporated in Curaçao, under licence OGL/2024/687/0427 issued by the Government of Curaçao. Its terms are governed by Curaçao law."),
+    ("What happens if I use Roobet from a restricted country?", "Roobet's terms say you must not access the website from a Restricted Territory. Breaking the terms lets Roobet suspend or close the account, void bets and freeze the remaining balance, and withdrawals can be held while it investigates."),
     ("Why can an available Roobet account still be missing a game?", "Third-party game providers apply their own regional restrictions. A provider or individual game may be unavailable even where the Roobet account itself is permitted."),
     ("Can I use a VPN to use Roobet?", "No. Do not use a VPN, a false address or someone else's details to get around a Roobet regional restriction. It breaks platform rules, causes KYC mismatches at verification and puts any deposited funds at risk. If you are in a restricted region, do not register."),
     ("Where should I verify current regional availability?", "Check Roobet's current Restricted Regions and Regional Restrictions by Game Provider Help Center articles, the Terms of Service and the availability shown in your authenticated account."),
 ]
 PAGES["roobet-restricted-countries.html"] = dict(
-    title="Roobet Restricted Countries & Game Provider Rules (2026)",
-    desc="Roobet restricted countries explained: account-level eligibility, separate game-provider restrictions, VPN risks and how to verify current availability safely.",
-    kw="roobet restricted countries, where is roobet restricted, roobet countries, roobet game provider restrictions",
+    title="Where Is Roobet Legal? Restricted Countries, US & Canada (2026)",
+    desc="Where is Roobet allowed? The full restricted-countries list, whether you can play Roobet in the US or Canada, who licenses it, and why some games stay hidden.",
+    kw="where is roobet legal, roobet restricted countries, can you play roobet in the us, roobet canada, roobet allowed countries, roobet not available in your region",
     og_image="/assets/roobet-restricted-countries.webp",
     og_type="article",
     schema=[
-        {"@context":"https://schema.org","@type":"Article","headline":"Roobet Restricted Countries and Game Provider Rules","description":"A current guide to Roobet account restrictions and separate third-party game-provider rules.","image":SITE + "/assets/roobet-restricted-countries.webp","datePublished":"2026-10-07","dateModified":"2026-12-10","author":{"@type":"Organization","name":"RoobetHub Editorial Team"},"publisher":{"@type":"Organization","name":"RoobetHub","url":SITE + "/"}},
+        {"@context":"https://schema.org","@type":"Article","headline":"Where Is Roobet Legal? Restricted Countries, US and Canada","description":"Roobet's restricted-countries list, US and Canada eligibility, licensing and separate game-provider rules.","image":SITE + "/assets/roobet-restricted-countries.webp","datePublished":"2026-10-07","dateModified":"2026-12-31","author":{"@type":"Organization","name":"RoobetHub Editorial Team"},"publisher":{"@type":"Organization","name":"RoobetHub","url":SITE + "/"}},
         {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in regions_faq]},
     ],
     body=f"""
 <section class="page-hero"><div class="wrap">
   <p class="breadcrumb rv"><a href="/">Home</a> / <a href="/blog">Blog</a> / Regional Eligibility</p>
-  <span class="eyebrow rv">🌍 Eligibility Guide · Updated 25 November 2026</span>
-  <h1 class="rv d1">Roobet Restricted Countries <span class="grad">&amp; Provider Rules</span></h1>
+  <span class="eyebrow rv">🌍 Eligibility Guide · Updated 31 December 2026</span>
+  <h1 class="rv d1">Where Is Roobet Legal? <span class="grad">Restricted Countries</span></h1>
   <p class="lead rv d2">Roobet account access and individual casino-game availability are controlled by different restriction lists. Understanding that distinction prevents many registration and KYC problems.</p>
 </div></section>
 <section style="padding-top:10px"><article class="wrap" style="max-width:880px">
   <img class="rv" src="/assets/roobet-restricted-countries.webp" alt="Roobet restricted countries and game provider availability" width="1200" height="630" style="width:100%;height:auto;border-radius:18px;border:1px solid var(--border);margin-bottom:34px">
-  <p class="rv" style="color:var(--muted);font-size:.88rem">By <a href="/transparency" style="color:var(--gold)">RoobetHub Editorial Team</a> · Reviewed 25 November 2026 · 9 min read</p>
+  <p class="rv" style="color:var(--muted);font-size:.88rem">By <a href="/transparency" style="color:var(--gold)">RoobetHub Editorial Team</a> · Reviewed 31 December 2026 · 10 min read</p>
   <div class="card rv" style="border-color:rgba(255,199,0,.38);margin-top:24px"><h2 style="font-size:1.25rem">Two different questions</h2><p><b>Account eligibility:</b> may a resident access Roobet or register an account? <b>Provider availability:</b> if the account is allowed, may a particular studio supply its games in that location? Passing the first test does not guarantee every game will appear.</p></div>
 
   <p class="rv" style="color:var(--muted)"><b>Quick answer:</b> the United States, United Kingdom and Australia are on Roobet's restricted-resident list. A country being absent from this list does not establish local legality or guarantee access. Check the current terms and official support before registering or depositing.</p>
@@ -3745,6 +3748,20 @@ PAGES["roobet-restricted-countries.html"] = dict(
   <p class="rv" style="color:var(--muted)">Roobet's official Restricted Regions article, dated 25 August 2026 and checked again on 25 November 2026, lists residents of the following jurisdictions and territories as unable to access the website or register an account:</p>
   <div class="card rv"><p style="color:var(--muted);line-height:1.9;margin:0">Aruba, Australia, Bonaire, Cuba, Curaçao, Cyprus, Gibraltar, Haiti, Iran, Iraq, Malta, Myanmar, Netherlands, Nicaragua, North Korea, Saba, Saint Maarten, Saint Martin, South Sudan, Statia, Syria, United States, United Kingdom, Yemen and Zimbabwe.</p></div>
   <p class="rv" style="color:var(--muted)">This list is time-sensitive. Do not treat a copied list as permanent legal advice. Roobet's current Help Center, Terms of Service and the laws applying where you are located control eligibility.</p>
+
+  <h2 class="rv" style="margin-top:48px" id="us">Can You Play Roobet in the US?</h2>
+  <p class="rv" style="color:var(--muted)">No. The United States is on the Restricted Territories list in clause 3.5 of Roobet's <a href="https://roobet.com/terms-and-conditions" target="_blank" rel="noopener noreferrer" style="color:var(--gold)">Terms and Conditions</a>, so US residents may not access the website or register an account. The restriction is country-wide: there is no state where Roobet accepts US players, whether that is California, Florida, Nevada or anywhere else.</p>
+  <p class="rv" style="color:var(--muted)">Roobet does not publish a reason for the restriction. What matters for a player is the practical result: an account opened from the US breaks the terms, and the terms let Roobet close it and freeze the balance (clause 6.4).</p>
+
+  <h2 class="rv" style="margin-top:48px" id="canada">Is Roobet Available in Canada?</h2>
+  <p class="rv" style="color:var(--muted)">Canada is not on Roobet's restricted list. Clause 8.12 of the terms adds a second test, though: you must not access Roobet from a jurisdiction that prohibits gambling. Gambling rules in Canada are set province by province, so check your own province before registering.</p>
+
+  <h2 class="rv" style="margin-top:48px" id="licence">Who Runs Roobet and Where It's Licensed</h2>
+  <div class="card rv"><p style="color:var(--muted);margin:0">Roobet.com is operated by <b>Raw Entertainment B.V.</b>, incorporated in Curaçao (company number 157205), under licence <b>OGL/2024/687/0427</b> issued by the Government of Curaçao. Fiat payments are processed by Raw Entertainment Ltd in Cyprus as a payment agent. The terms are governed by Curaçao law.</p></div>
+  <p class="rv" style="color:var(--muted)">A Curaçao licence is why people ask &ldquo;where is Roobet legal?&rdquo; rather than getting a simple yes or no: the licence covers the operator, while your own country's law decides whether you may play. Roobet's terms put that check on you (clauses 8.11 and 8.12).</p>
+
+  <h2 class="rv" style="margin-top:48px" id="region-message">&ldquo;Roobet Isn't Available in Your Region&rdquo;</h2>
+  <p class="rv" style="color:var(--muted)">Roobet blocks access from its Restricted Territories, so this message usually means the site sees you connecting from one of them. Don't work around it. If you live in a permitted country and are only travelling, wait until you are home rather than using a VPN; if you have moved, ask Roobet support what happens to the account before you deposit again.</p>
 
   <h2 class="rv" style="margin-top:48px">Why Some Games Can Still Be Missing</h2>
   <p class="rv" style="color:var(--muted)">Roobet publishes a separate provider-restrictions article because third-party studios make their own distribution decisions. A provider may block an entire country, restrict only selected regulated regions or apply extra rules to premium content and individual titles.</p>
@@ -4315,7 +4332,7 @@ lastmods = {
     f"{SITE}/exclusive-promotions": "2026-12-01",
     f"{SITE}/roobet-wagering-requirements": "2026-10-07",
     f"{SITE}/how-to-enable-roobet-2fa": "2026-10-07",
-    f"{SITE}/roobet-restricted-countries": "2026-12-10",
+    f"{SITE}/roobet-restricted-countries": "2026-12-31",
     f"{SITE}/leaderboard": "2026-11-12",
     f"{SITE}/roobet-rewards": "2026-11-29",
     f"{SITE}/roobet-rewards-guide": "2026-12-31",
