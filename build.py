@@ -807,6 +807,8 @@ past_html = "".join(promo_card(p, expired=True) for p in PAST_PROMOS)
 # keep it current. (who, what, amount, when, kind)
 #   kind: cash | merch | spins | bonus   — only changes the icon and accent
 PAYOUTS = [
+    ("Code DAILY", "Daily Advent Calendar, 25 days of live-stream draws", "$30,000", "Dec 2026", "cash"),
+    ("Max winners", "Max Win shirts shipped free", "27 shirts", "To date", "merch"),
     ("32 viewers", "Live stream giveaway", "$10,000", "Nov 2026", "cash"),
     ("Top 100 players", "$50K monthly leaderboard, 1st&ndash;100th paid", "$50,000 / mo", "Every month", "cash"),
     ("~100 players", "Wager milestone bonuses, last 8 months combined", "$131,640", "Mar&ndash;Oct 2026", "bonus"),
@@ -1112,7 +1114,7 @@ PAGES["index.html"] = dict(
         <h3>Max Win Merch</h3>
         <p class="perk-lead">Hit a max win, get the shirt. Shipped free.</p>
         <ul>
-          <li>Exclusive designs for <b>Pragmatic Play, Hacksaw &amp; Nolimit City</b> slots</li>
+          <li>Exclusive designs for <a href="/max-win-merch#pragmatic-play">Pragmatic Play</a>, <a href="/max-win-merch#hacksaw-gaming">Hacksaw</a> &amp; <a href="/max-win-merch#nolimit-city">Nolimit City</a> slots</li>
           <li>On code <b>DAILY</b> or <b>ELITE</b></li>
           <li>Verified against your Roobet account</li>
           <li>Want gear now? Shop official merch at <a href="https://roobet.style" target="_blank" rel="noopener">roobet.style</a></li>
@@ -1474,7 +1476,8 @@ merch_sets = [
     ("Nolimit City Collection", "🔥", "Survive a Nolimit max win — Mental, Tombstone, Fire in the Hole — and wear the proof."),
     ("Slotessentials General Collection", "⭐", "Exclusive Slotessentials designs for max wins across the rest of the casino."),
 ]
-merch_html = "".join(f"""<div class="card rv d{i%2+1}"><div class="glow"></div><div class="ic">{ic}</div><h3>{t}</h3><p>{d}</p></div>""" for i, (t, ic, d) in enumerate(merch_sets))
+MERCH_SET_IDS = ["pragmatic-play", "hacksaw-gaming", "nolimit-city", "slotessentials"]
+merch_html = "".join(f"""<div class="card rv d{i%2+1}" id="{MERCH_SET_IDS[i]}" style="scroll-margin-top:90px"><div class="glow"></div><div class="ic">{ic}</div><h3>{t}</h3><p>{d}</p></div>""" for i, (t, ic, d) in enumerate(merch_sets))
 
 shirt_cards = "".join(f"""<a class="card rv d{i%3+1}" href="/{slug}-max-win-shirt"><div class="glow"></div><img src="assets/{img}" alt="{name} Max Win Shirt — exclusive {prov} merch" loading="lazy" style="border-radius:12px;margin-bottom:16px;filter:drop-shadow(0 12px 30px rgba(0,0,0,.45))"><h3>{name} Max Win Shirt</h3><p>{prov}</p><span class="more">View shirt {ARR}</span></a>""" for i, (slug, name, prov, img) in enumerate(MERCH))
 shirt_cards += f"""<div class="card rv center" style="display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:280px"><div class="ic">🔒</div><h3>{MERCH_PLANNED - MERCH_LIVE} More Designs</h3><p>Revealed as they drop — keep hitting max wins.</p></div>"""
