@@ -635,38 +635,21 @@ def banner(title, href, cta="Learn more", eyebrow="", text="", c="gold", ic="",
 #   link/link_label: optional external page with the full promo (buttons go there)
 #   pitch/tiers/calendar/fine: optional — when present the promotions page shows the
 #     wide feature layout (tiers as boxes, a day calendar, fine print) instead of a card
-ACTIVE_PROMOS = [
+ACTIVE_PROMOS = []
+
+PAST_PROMOS = [
     dict(
         title="The Daily Advent Calendar",
         prize="$30,000",
         unit="IN CHRISTMAS PRIZES",
         window="Dec 1 &ndash; 25, 2026",
         ic="gift", c="gold",
-        deadline="2026-12-25T23:59:59Z",
-        link="https://dailygambarewards.com/advent-calendar",
-        link_label="Open the advent calendar",
         terms=[
             "25 days of Christmas giveaways for code <b>DAILY</b> players, drawn live on stream",
-            "Two tiers every day: <b>$1,000</b> weighted wager for the left-side prizes, <b>$10,000</b> for the right-side prizes",
-            "Major gift + hunt days on Dec 5, 10, 15 and 20, and a <b>mystery super gift</b> on Christmas Day",
-            "Dec 1&ndash;5 counts wager from Nov 16; from Dec 6 it's your wager over the last 5 days",
-            "Prizes paid in USD; gift prizes as the item or its USD equivalent",
-            'See today\'s prizes on the <a href="https://dailygambarewards.com/advent-calendar" target="_blank" rel="noopener">full advent calendar</a>',
+            "Two daily tiers: <b>$1,000</b> and <b>$10,000</b> weighted wager",
+            "Major gift days on Dec 5, 10, 15 and 20, and a mystery super gift on Christmas Day",
         ],
-        pitch="25 days of Christmas giveaways for code <b>DAILY</b> players &mdash; new prizes every day, drawn live on stream.",
-        tiers=[("Tier 1", "$1,000", "Left-side prizes every day"),
-               ("Tier 2", "$10,000", "Right-side prizes every day")],
-        calendar=dict(start="2026-12-01", days=25, marks={5: "gift", 10: "gift", 15: "gift", 20: "gift", 25: "super"}),
-        fine=["Tiers use your <b>weighted wager</b> under code DAILY.",
-              "Dec 1&ndash;5 counts wager from Nov 16; from Dec 6 it's your wager over the last 5 days.",
-              "Prizes paid in USD; gift prizes as the item or its USD equivalent.",
-              "Days without a stream are drawn on the next stream."],
-        stat_rows=[("&#128197;", "Dec 1 &ndash; 25"), ("&#127873;", "New prizes every day"),
-                   ("&#127876;", "Mystery super gift Dec 25")],
     ),
-]
-
-PAST_PROMOS = [
     dict(
         title="Roobet Halloween Airdrop",
         prize="$29,433.71",
@@ -2269,6 +2252,8 @@ PAGES["contact.html"] = dict(
 
 # ================= BLOG =================
 BLOG_POSTS = [
+    ("roobet-game-history", "How to Read Roobet Game and Bet History", "Read a Roobet game history entry by round, stake, payout, currency and status. Learn which details help when asking official support to review a result.", "2026-12-31", "3 min read", "📖"),
+    ("roobet-account-limits", "Roobet Account Limits and Responsible Gaming Tools", "Compare Roobet deposit, wager and loss limits, choose a time window and find the operator’s time-out and self-exclusion options.", "2026-12-31", "3 min read", "📖"),
     ("roobet-chat-requirements", "Roobet Chat Requirements: Why Chat Is Locked", "Roobet's public on-site chat and Live Support are different. Learn the current 2FA and wagering requirements, plus the correct route for account help.", "2026-12-14", "6 min read", "💬"),
     ("roobet-account-security-checklist", "Roobet Account Security Checklist: 2FA, KYC & Withdrawals", "A practical security checklist for protecting login access, preparing for verification and confirming wallet details before a Roobet withdrawal.", "2026-12-14", "9 min read", "🛡️"),
     ("roobet-rewards-not-showing", "Roobet Rewards Not Showing? Rakeback & Vault Checks", "A practical troubleshooting guide for missing Instant Rakeback, Vault claims, daily or weekly bonuses and separate code DAILY community rewards.", "2026-12-10", "8 min read", "🔎"),
@@ -2377,6 +2362,8 @@ PAGES["roobet-account-security-checklist.html"] = dict(
   <h2 class="rv" style="margin-top:48px">5. Recognize Fake Support and Reward Messages</h2>
   <p class="rv" style="color:var(--muted)">A message that creates urgency—“verify in ten minutes,” “send the recovery key,” “connect a wallet to release a bonus”—should be treated as hostile until proven otherwise. Open Roobet directly rather than following the message link.</p>
   <div class="cards c2 rv"><div class="card"><div class="ic">✅</div><h3>Safe checks</h3><p>Use the official domain, authenticated support and the status inside your own account. Confirm community claims through the page that operates the program.</p></div><div class="card" style="border-color:rgba(255,90,90,.28)"><div class="ic">⛔</div><h3>Never share</h3><p>Your password, current 2FA code, recovery key, wallet seed phrase or identity documents in Telegram, Discord, email replies or direct messages.</p></div></div>
+
+<p>When a message claims a withdrawal must be unlocked, open a new tab and reach <a href="https://help.roobet.com/en/">Roobet support</a> from its own site. Ask whether there is a request tied to your account. End the unsolicited conversation and preserve a redacted copy of the message. If you already shared a credential, secure the associated email and casino login and contact the operator directly. A moderator or community rewards account cannot complete those steps for you.</p>
 
   <h2 class="rv" style="margin-top:48px">6. Separate Roobet Support From RoobetHub Help</h2>
   <p class="rv" style="color:var(--muted)">Roobet controls accounts, KYC, balances, cashier activity and platform rewards. RoobetHub operates separate community pages and cannot change an account setting or approve a withdrawal. Contact the team shown on the exact program page for a leaderboard, milestone or merch claim; use official Roobet support for account access or verification.</p>
@@ -3101,6 +3088,7 @@ PAGES["roobet-rewards-guide.html"] = dict(
 </div></section>
 
 <section style="padding-top:10px"><div class="wrap" style="max-width:860px">
+<h2 class="rv">What to check for 2027</h2><p>Use the current <a href="/roobet-rewards">Roobet rewards overview</a> to find the applicable program and confirm the dates on its own page. Operator rewards appear through the casino account and follow its terms. Community rewards can have a separate cycle, code and claim step. For current standings, open the <a href="/leaderboard">leaderboard</a>. If an offer is missing, use the <a href="/roobet-rewards-not-showing">reward troubleshooting guide</a> before relying on a previous promotion or payout date.</p>
   <h2 class="rv">Rakeback &amp; Cashback — Every 30 Minutes</h2>
   <p class="rv" style="color:var(--muted);margin:12px 0 12px">Roobet's cashback system is <b style="color:var(--text)">Instant Rakeback</b>: a slice of every wager comes back to you, claimable every 30 minutes, and it never expires. Part hits your balance instantly; part fills your Vault (3 claims a day, every 8 hours). Rakeboosts push it further — +10% on signup and rank-ups, +15% on vault calendar claims, and the big one: <b style="color:var(--gold)">+20% for 72 hours</b> when you redeem code <a href="{DAILY}" rel="nofollow sponsored" target="_blank" style="color:var(--gold);font-weight:700">DAILY</a> or <a href="{ELITE}" rel="nofollow sponsored" target="_blank" style="color:var(--gold);font-weight:700">ELITE</a>. Full mechanics on our <a href="/roobet-rewards" style="color:var(--gold);font-weight:700">Roobet rewards system page</a>.</p>
   <p class="rv" style="color:var(--muted);margin:0 0 30px"><b style="color:var(--text)">Important:</b> active Rakeboosts do not stack or queue. Roobet says only the highest active percentage applies. Source: <a href="{ROOBET_REWARDS_SOURCE}" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700">Roobet Rewards Explained</a>, reviewed 12 November 2026.</p>
@@ -3998,6 +3986,7 @@ PAGES["about.html"] = dict(
   <h2 class="rv" style="margin-top:56px">RoobetHub Is Independent</h2>
   <p class="rv" style="color:var(--muted);margin-top:12px">RoobetHub is not Roobet and does not operate the Roobet casino. We are an independent affiliate publisher and rewards community. Roobet controls casino accounts, identity checks, deposits, withdrawals, game availability and its native reward system. Our team controls only the additional RoobetHub programs described on this site.</p>
 
+  <h2 class="rv" style="margin-top:42px">Roobet vs. RoobetHub: where to go for help</h2><p>Roobet runs the casino account, cashier, verification and account limits. RoobetHub is an independent guide and affiliate community site. For a missing transaction or account decision, go through the <a href="https://help.roobet.com/en/">official Roobet Help Center</a>. For independent guidance, start with our <a href="/roobet-rewards-guide">rewards guide</a> or our explanation of <a href="/roobet-game-history">game history references</a>.</p>
   <h2 class="rv" style="margin-top:42px">Why This Site Exists</h2>
   <p class="rv" style="color:var(--muted);margin-top:12px">Players should be able to see the actual reward ladder, current standings, claim instructions and important limitations before joining a code. That is why the leaderboard is pulled from the affiliate data feed, why payout totals are documented in our <a href="/transparency" style="color:var(--gold);font-weight:700">transparency report</a>, and why important Roobet facts link back to official documentation.</p>
 
@@ -4310,8 +4299,8 @@ urls = [SITE + "/"] + [SITE + "/" + f[:-5] for f in PAGES if f != "index.html"]
 # bump a page's date ONLY when its content really changed
 lastmods = {
     f"{SITE}/": "2026-12-10",
-    f"{SITE}/blog": "2026-12-14",
-    f"{SITE}/roobet-account-security-checklist": "2026-12-14",
+    f"{SITE}/blog": "2026-12-31",
+    f"{SITE}/roobet-account-security-checklist": "2026-12-31",
     f"{SITE}/roobet-chat-requirements": "2026-12-14",
     f"{SITE}/how-to-withdraw-on-roobet": "2026-12-10",
     f"{SITE}/como-retirar-en-roobet": "2026-12-10",
@@ -4326,7 +4315,7 @@ lastmods = {
     f"{SITE}/roobet-restricted-countries": "2026-12-10",
     f"{SITE}/leaderboard": "2026-11-12",
     f"{SITE}/roobet-rewards": "2026-11-29",
-    f"{SITE}/roobet-rewards-guide": "2026-11-29",
+    f"{SITE}/roobet-rewards-guide": "2026-12-31",
     f"{SITE}/roobet-promo-codes-vs-referral-codes": "2026-11-16",
     f"{SITE}/roobet-rewards-vs-rakeback-vip": "2026-11-24",
     f"{SITE}/roobet-vault-instant-rakeback-guide": "2026-12-07",
@@ -4334,7 +4323,7 @@ lastmods = {
     f"{SITE}/roobet-deposit-withdrawal-limits-fees-times": "2026-12-07",
     f"{SITE}/roobet-vs-stake-rewards-kyc-withdrawals": "2026-12-07",
     f"{SITE}/roobet-rakeback-cashback-bonus-schedule": "2026-11-16",
-    f"{SITE}/about": "2026-11-12",
+    f"{SITE}/about": "2026-12-31",
     f"{SITE}/editorial-policy": "2026-11-12",
     f"{SITE}/affiliate-disclosure": "2026-11-12",
     f"{SITE}/responsible-gambling": "2026-11-12",
@@ -4343,6 +4332,9 @@ sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps
 for u in urls:
     lastmod = f"<lastmod>{lastmods[u]}</lastmod>" if u in lastmods else ""
     sm += f"  <url><loc>{u}</loc>{lastmod}<changefreq>weekly</changefreq><priority>{'1.0' if u.endswith('.com/') else '0.8'}</priority></url>\n"
+# Hand-written pages that live as static .html files, outside PAGES
+for _u, _d in (("roobet-game-history", "2026-12-31"), ("roobet-account-limits", "2026-12-31")):
+    sm += f"  <url><loc>{SITE}/{_u}</loc><lastmod>{_d}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>\n"
 sm += "</urlset>\n"
 open(os.path.join(out, "sitemap.xml"), "w", newline="\n").write(sm)
 
